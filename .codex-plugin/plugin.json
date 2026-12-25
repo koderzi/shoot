@@ -1,0 +1,8 @@
+{
+  "name": "shoot",
+  "description": "Turns a rough task into an expert-level prompt, backed by the best combination of specialist skills.",
+  "author": { "name": "koderzi", "url": "https://github.com/koderzi" },
+  "repository": "https://github.com/koderzi/shoot",
+  "license": "MIT",
+  "skills": "./skills/"
+}

@@ -1,0 +1,15 @@
+{
+  "name": "shoot",
+  "displayName": "Shoot",
+  "version": "1.0.0",
+  "description": "Turns a rough task into an expert-level prompt, backed by the best combination of specialist skills.",
+  "author": { "name": "koderzi", "url": "https://github.com/koderzi" },
+  "homepage": "https://github.com/koderzi/shoot",
+  "repository": "https://github.com/koderzi/shoot",
+  "documentationUrl": "https://github.com/koderzi/shoot#readme",
+  "supportUrl": "https://github.com/koderzi/shoot/issues",
+  "privacyPolicyUrl": "https://github.com/koderzi/shoot#privacy",
+  "termsOfServiceUrl": "https://github.com/koderzi/shoot/blob/master/LICENSE",
+  "license": "MIT",
+  "keywords": ["prompt", "prompt-engineering", "prompt-generator", "skills", "planning"]
+}

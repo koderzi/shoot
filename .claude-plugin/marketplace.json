@@ -1,0 +1,12 @@
+{
+  "name": "shoot",
+  "description": "Shoot: expert-level prompts from rough tasks.",
+  "owner": { "name": "koderzi", "url": "https://github.com/koderzi" },
+  "plugins": [
+    {
+      "name": "shoot",
+      "description": "Turns a rough task into an expert-level prompt, backed by the best combination of specialist skills.",
+      "source": "./"
+    }
+  ]
+}

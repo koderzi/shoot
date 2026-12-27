@@ -10,19 +10,21 @@ It is a sharpshooter, but for prompts. A sharpshooter does not win by firing mor
 
 Most prompts are fired from the hip: a few quick words, a decent result, then round after round of "no, not like that". Shoot takes aim first:
 
-1. **Find the target.** It reads what your task touches, looks for faults in it, and asks you one to four short questions. Most come with a suggested answer, so "yes" is often enough.
+1. **Find the target.** It reads what your task touches, looks for faults in it, and asks you one to four short questions. Most come with a suggested answer, so "yes" is often enough. If you don't know, say "you decide".
 2. **Pick the gear.** It searches public skills for the kinds of expertise that decide the quality, and combines the best of them. Most bug fixes skip this.
 3. **Line it up.** It writes the full prompt, with one clear direction and a quality bar you can check.
-4. **Wait for your call.** You see what you will get, what will be changed, deleted and committed, and what Shoot decided for you. Nothing changes until you say "go".
-5. **Check the hit.** It runs your project's own tests on your machine, not on GitHub, then reviews the change and fixes what misses. For pages, texts and risky changes, a second agent that did not see the work being made looks for mistakes too, if your app has one.
+4. **Wait for your call.** You see what you will get, what will be changed, deleted and committed, and what Shoot decided for you. Nothing changes until you say "go". To change the plan, say what is wrong. If you want only the prompt, say "only the prompt".
+5. **Check the hit.** It runs your project's own tests on your machine, not on GitHub, without changing your real data. Then it reviews the change and fixes what misses. For whole pages and texts, security and anything that could lose data, a second agent that did not see the work being made looks for mistakes too, if your app has one.
 
 A small job such as a rename gets one question, and your "yes" is the "go".
 
-If your project uses Git, the work often lands on a separate branch. When you are happy with it, tell your agent to merge it.
+If your project uses Git, the work often lands on a separate branch: a second version of your project beside the main one. The main version stays as it was until you are happy and tell your agent "merge it into my main version".
+
+Before Shoot changes or deletes files that Git has not saved, it copies them to a new folder and tells you where. Delete that folder when you no longer need it.
 
 ### It also cleans up your tests
 
-Tests are small programs that check your code. On every run Shoot looks for tests that catch nothing, such as a copy of another test, and shows you their names before you say "go". If it is not sure about one, that test stays.
+Tests are small programs that check your code. On every run Shoot looks for tests that catch nothing, such as a copy of another test, and shows you their names before you say "go". If it is not sure about one, that test stays. In a very large project it may stop early, and tells you where.
 
 They are removed in a commit of their own, so your agent can bring them back without losing the rest. To keep them all, say "go, keep the tests".
 
@@ -58,23 +60,23 @@ Run it in your project's folder, or add `-g` to install it for all your projects
 
 ## Use
 
-Open your AI tool in your project's folder (close it first if it was open), and type this in its chat:
+Open your AI tool in your project's folder (close it first if it was open). For something new, make an empty folder, put any notes and pictures in it, and open the tool there. Then type this in its chat:
 
 ```
 /shoot make a landing page for my bakery app
 ```
 
-In Claude Code the full name is `/shoot:shoot`. In Codex, type `$` and pick `shoot`. Anywhere else, ask for the "shoot" skill.
+In Claude Code, type `/shoot:shoot` wherever this page says `/shoot`. In Codex, type `$` and pick `shoot`. Anywhere else, ask for the "shoot" skill.
 
 From a real test run, shortened:
 
 > **You:** /shoot some invoices show the wrong total, fix it
 >
-> **Shoot:** Half cents are rounded down, but your README says up: INV-1007 shows 3.20 and should show 3.22. 1. Is that the kind you saw? If not, which invoice, and what should it show? 2. Does a voucher come off after VAT? I recommend yes, as now.
+> **Shoot:** I found one cause: exact half cents sometimes round down. INV-1007 shows €3.20 but should be €3.22. 1. Is INV-1007 the kind you saw? I assume yes; otherwise, send a number and the right total. 2. Does a voucher come off after VAT? I suggest yes, as now: INV-1012 stays €110, not €108.
 >
-> **You:** 1. Yes. 2. No, before VAT. INV-1012 should be 108.00.
+> **You:** 1. Yes. 2. No, the voucher comes off before VAT, so INV-1012 should be 108.00.
 >
-> **Shoot:** INV-1007 will show 3.22 and INV-1012 108.00. I will change three code files, their tests and the README, delete 21 useless tests, listed below, and make two commits on a new branch. Say "go" to start.
+> **Shoot:** What you get: INV-1007 shows €3.22, INV-1012 €108.00. Changes: four code files, README, tests; 21 useless tests deleted. Two commits (saved steps) on a new branch, not pushed. Your unfinished work stays uncommitted. Say "go" to start.
 
 ## Privacy
 

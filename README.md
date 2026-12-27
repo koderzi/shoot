@@ -80,10 +80,10 @@ From a real test run, shortened:
 
 Shoot has no server, account or tracking of its own, and its author receives nothing from you. It does use the internet for these things:
 
-- **Skill search:** it sends one- or two-word general search terms to [skills.sh](https://skills.sh), and is told to leave out names, code and project details. It downloads the skills it finds from their public repos to read them, without installing them. The `skills` tool it uses for this sends its own anonymous usage data; set `DISABLE_TELEMETRY=1` to turn that off (this also turns off that tool's own security check).
+- **Skill search:** it sends one- or two-word general search terms to [skills.sh](https://skills.sh), and is told to leave out names, code and project details. It downloads the skills it finds from their public repos to read them, without installing them. The `skills` tool it uses for this sends its own anonymous usage data; to turn that off, tell your agent to run that tool with `DISABLE_TELEMETRY=1` (this also turns off that tool's own security check, not Shoot's).
 - **Update check:** once per chat it reads this repo's `SKILL.md` from GitHub.
 - **Research:** when a task needs it, your agent may search the web or open pages.
-- **The work:** after your "go" it may download what the work and its tests need, such as fonts or a test tool. It pushes, publishes, sends or installs a skill only if the plan says so.
+- **The work:** after your "go" it may download what the work and its tests need, such as fonts or a test tool. It uploads or publishes your work, sends messages or installs a skill only if the plan says so.
 
 Those sites, and the AI app you run Shoot in, have their own privacy policies.
 

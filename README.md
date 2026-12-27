@@ -18,7 +18,7 @@ Most prompts are fired from the hip: a few quick words, a decent result, then ro
 
 A mechanical job such as a rename gets one question, and your "yes" is the "go".
 
-If your project uses Git, the work lands on a new branch: a second version of your project beside the main one. The main version stays as it was until you are happy and tell your agent "merge it into my main version". Data that Git does not save, such as a database, changes for real after your "go".
+If your project uses Git, the work lands on a new branch: a second version of your project beside the main one. Your folder then shows the new version. The main one stays as it was until you are happy and tell your agent "merge it into my main version". Data that Git does not save, such as a database, changes for real after your "go".
 
 Before Shoot changes or deletes files that Git has not saved, it copies them to a new folder and tells you where. Delete that folder when you no longer need it. An AI does not always follow its rules, so keep a backup of your own too.
 

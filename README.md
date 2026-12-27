@@ -11,14 +11,14 @@ It is a sharpshooter, but for prompts. A sharpshooter does not win by firing mor
 Most prompts are fired from the hip: a few quick words, a decent result, then round after round of "no, not like that". Shoot takes aim first:
 
 1. **Find the target.** It reads what your task touches, looks for faults in it, and asks you one to four short questions. Most come with a suggested answer, so "yes" is often enough. If you don't know, say "you decide".
-2. **Pick the gear.** It searches public skills (instruction files for AI tools) for the expertise your task needs, and combines the best of them. It skips this when the answer lies in your own code or facts, as in most bug fixes.
+2. **Pick the gear.** It searches public skills (instruction files for AI tools) for the expertise your task needs, and combines the best of them. It skips this when the answer lies in your own code or facts, as in most code jobs.
 3. **Line it up.** It writes the full prompt, with one clear direction and a quality bar you can check.
 4. **Wait for your call.** You see what you will get, what will be changed, deleted and committed (saved in Git), and what Shoot decided for you. Nothing changes until you say "go". To change the plan, say what is wrong. If you want only the prompt, say "only the prompt".
-5. **Check the hit.** It runs your project's own tests on your machine, not on GitHub, without changing your real data. Then it reviews the change and fixes what misses. For whole pages, texts and security, a second agent that did not see the work being made looks for mistakes too, if your app has one.
+5. **Check the hit.** It runs your project's own tests on your machine, not on GitHub, without changing your real data. Then it reviews the change and fixes what misses. For whole pages, texts and security, a second agent that did not see the work being made looks for mistakes too, if your AI tool has one.
 
-A small job such as a rename gets one question, and your "yes" is the "go".
+A mechanical job such as a rename gets one question, and your "yes" is the "go".
 
-If your project uses Git, the work lands on a separate branch: a second version of your project beside the main one. The main version stays as it was until you are happy and tell your agent "merge it into my main version".
+If your project uses Git, the work lands on a new branch: a second version of your project beside the main one. The main version stays as it was until you are happy and tell your agent "merge it into my main version". Data that Git does not save, such as a database, changes for real after your "go".
 
 Before Shoot changes or deletes files that Git has not saved, it copies them to a new folder and tells you where. Delete that folder when you no longer need it. An AI does not always follow its rules, so keep a backup of your own too.
 
@@ -30,7 +30,7 @@ They are removed in a commit of their own, so your agent can bring them back wit
 
 ## Install
 
-You need one of these AI tools. Version 2.0.0 was tested only in Claude Code. Use a large model if you can: the smallest one still makes mistakes, above all with sums of money.
+You need one of these AI tools. Version 2.0.0 was tested only in Claude Code. Use a large model if you can: the smallest one makes more mistakes and sometimes starts before you say "go". Check sums of money yourself, whatever the model.
 
 Type the commands in your computer's terminal. If one says that Git was not found, install [Git](https://git-scm.com/downloads) (free), open a new terminal and try again.
 
@@ -84,7 +84,7 @@ From a real test run, shortened:
 
 Shoot has no server, account or tracking of its own, and its author receives nothing from you. It does use the internet for these things:
 
-- **Skill search:** it sends one- or two-word general search terms to [skills.sh](https://skills.sh), and is told to leave out names, code and project details. It asks the same site for the security rating of the skills it finds, and drops any rated high or critical. It downloads the best ones from their public repos to read them, without installing them. The `skills` tool it uses for this sends its own anonymous usage data; to turn that off, tell your agent to run that tool with `DISABLE_TELEMETRY=1` (this also turns off that tool's own security check, not Shoot's).
+- **Skill search:** it sends one- or two-word general search terms to [skills.sh](https://skills.sh), and is told to leave out names, code and project details. It asks the same site how risky each skill it finds is, and drops any with high or critical risk. It downloads the best ones from their public repos to read them, without installing them. The `skills` tool it uses for this sends its own anonymous usage data; to turn that off, tell your agent to run that tool with `DISABLE_TELEMETRY=1` (this also turns off that tool's own security check, not Shoot's).
 - **Update check:** once per chat it reads this repo's `SKILL.md` from GitHub.
 - **Research:** when a task needs it, your agent may search the web or open pages.
 - **The work:** after your "go" it may download what the work and its tests need, such as fonts or a test tool. It uploads or publishes your work, sends messages or installs a skill only if the plan says so.

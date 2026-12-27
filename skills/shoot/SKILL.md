@@ -100,7 +100,7 @@ If the user wants only the prompt, make it complete for someone who has neither 
 
 ## 7. Do it
 
-1. **Test first.** Run every check in the project's GitHub Actions file, or without one in its own settings, on this machine, once you have seen that it cannot deploy, publish or change existing data. Never push to find out whether something works. Never overwrite or commit the user's unfinished work. A test that already fails may have found a real bug.
+1. **Test first.** Run every check in the project's GitHub Actions file, or without one in its own settings, on this machine, once you have seen that it cannot deploy, publish, send messages or change existing data. Never push to find out whether something works. Never overwrite or commit the user's unfinished work. A test that already fails may have found a real bug.
 2. **Remove the bloated tests**, with test helpers only they used, in their own commit, "Remove bloated tests". In doubt, break a copy of the code and see which tests fail.
 3. **Build.** New logic and every fix leave one small test, best as a row in an existing one. It names the bug it catches, takes its expected value from the rule, not the code, and has been seen to fail.
 4. **Test the real result** the way its user will meet it: open it, run it, read it through, in the hardest case and with something missing, wrong or not connected yet.

@@ -13,10 +13,12 @@ Most prompts are fired from the hip: a few quick words, a decent result, then ro
 1. **Find the target.** It reads what your task touches, looks for faults in it, and asks you one to four short questions. Most come with a suggested answer, so "yes" is often enough.
 2. **Pick the gear.** It searches public skills for the kinds of expertise that decide the quality, and combines the best of them. Most bug fixes skip this.
 3. **Line it up.** It writes the full prompt, with one clear direction and a quality bar you can check.
-4. **Wait for your call.** You see what you will get, what will be changed and deleted, and what Shoot decided for you. Nothing changes until you say "go".
+4. **Wait for your call.** You see what you will get, what will be changed, deleted and committed, and what Shoot decided for you. Nothing changes until you say "go".
 5. **Check the hit.** It runs your project's own tests on your machine, not on GitHub, then reviews the change and fixes what misses. For pages, texts and risky changes, a second agent that did not see the work being made looks for mistakes too, if your app has one.
 
 A small job such as a rename gets one question, and your "yes" is the "go".
+
+If your project uses Git, the work often lands on a separate branch. When you are happy with it, tell your agent to merge it.
 
 ### It also cleans up your tests
 
@@ -26,7 +28,7 @@ They are removed in a commit of their own, so your agent can bring them back wit
 
 ## Install
 
-You need one of these AI tools. Type the commands in your computer's terminal.
+You need one of these AI tools. Type the commands in your computer's terminal. If one says that Git was not found, install [Git](https://git-scm.com/downloads) (free), open a new terminal and try again.
 
 **Claude Code**
 
@@ -50,7 +52,7 @@ npx skills add koderzi/shoot
 
 Run it in your project's folder, or add `-g` to install it for all your projects.
 
-**A chat app that takes skills as a file:** put [`SKILL.md`](skills/shoot/SKILL.md) in a folder named `shoot`, zip the folder, and upload it in the app's skill settings.
+**A chat app that takes skills as a file:** open [`SKILL.md`](skills/shoot/SKILL.md) and click the download button (the arrow pointing down, above the text). Put the file in a folder named `shoot`, zip the folder, and upload it in the app's skill settings.
 
 **Any other agent that supports skills:** copy the `skills/shoot` folder into its skills folder.
 
@@ -72,15 +74,16 @@ From a real test run, shortened:
 >
 > **You:** 1. Yes. 2. No, before VAT. INV-1012 should be 108.00.
 >
-> **Shoot:** INV-1007 will show 3.22 and INV-1012 108.00. I will change three code files, their tests and the README, and delete 21 useless tests, listed below. Say "go" to start.
+> **Shoot:** INV-1007 will show 3.22 and INV-1012 108.00. I will change three code files, their tests and the README, delete 21 useless tests, listed below, and make two commits on a new branch. Say "go" to start.
 
 ## Privacy
 
 Shoot has no server, account or tracking of its own, and its author receives nothing from you. It does use the internet for these things:
 
-- **Skill search:** it sends one- or two-word general search terms to [skills.sh](https://skills.sh), and is told to leave out names, code and project details. It downloads the skills it finds from their public repos to read them, without installing them. The `skills` tool it uses for this sends its own anonymous usage data; set `DISABLE_TELEMETRY=1` to turn that off.
+- **Skill search:** it sends one- or two-word general search terms to [skills.sh](https://skills.sh), and is told to leave out names, code and project details. It downloads the skills it finds from their public repos to read them, without installing them. The `skills` tool it uses for this sends its own anonymous usage data; set `DISABLE_TELEMETRY=1` to turn that off (this also turns off that tool's own security check).
 - **Update check:** once per chat it reads this repo's `SKILL.md` from GitHub.
 - **Research:** when a task needs it, your agent may search the web or open pages.
+- **The work:** after your "go" it may download what the work and its tests need, such as fonts or a test tool. It pushes, publishes, sends or installs a skill only if the plan says so.
 
 Those sites, and the AI app you run Shoot in, have their own privacy policies.
 

@@ -1,8 +1,8 @@
 # Shoot
 
-Turns a rough task into an expert-level prompt, then carries it out when you say "go".
+Turns a rough task into an expert-level prompt, then does the work and tests it on your machine when you say "go".
 
-It cuts what the task does not need, finds the best combination of specialist skills for what is left, works their best rules into the prompt, and sets a quality bar the finished work must pass. Everything is in one file: [`skills/shoot/SKILL.md`](skills/shoot/SKILL.md).
+Everything is in one file: [`skills/shoot/SKILL.md`](skills/shoot/SKILL.md).
 
 ## Why "Shoot"
 
@@ -10,13 +10,23 @@ It is a sharpshooter, but for prompts. A sharpshooter does not win by firing mor
 
 Most prompts are fired from the hip: a few quick words, a decent result, then round after round of "no, not like that". Shoot takes aim first:
 
-1. **Find the target.** It reads the files your task touches, works out who the result is for, and cuts what is not needed.
-2. **Pick the gear.** It searches public skills for the kinds of expertise that decide the quality, and combines the best of them.
+1. **Find the target.** It reads what your task touches, looks for faults in it, and asks you one to four short questions. Most come with a suggested answer, so "yes" is often enough.
+2. **Pick the gear.** It searches public skills for the kinds of expertise that decide the quality, and combines the best of them. Most bug fixes skip this.
 3. **Line it up.** It writes the full prompt, with one clear direction and a quality bar you can check.
-4. **Wait for your call.** You see the prompt first. Nothing is built until you say "go".
-5. **Check the hit.** It tests the result against the quality bar and fixes what misses.
+4. **Wait for your call.** You see what you will get, what will be changed and deleted, and what Shoot decided for you. Nothing changes until you say "go".
+5. **Check the hit.** It runs your project's own tests on your machine, not on GitHub, then reviews the change and fixes what misses. For pages, texts and risky changes, a second agent that did not see the work being made looks for mistakes too, if your app has one.
+
+A small job such as a rename gets one question, and your "yes" is the "go".
+
+### It also cleans up your tests
+
+Tests are small programs that check your code. On every run Shoot looks for tests that catch nothing, such as a copy of another test, and shows you their names before you say "go". If it is not sure about one, that test stays.
+
+They are removed in a commit of their own, so your agent can bring them back without losing the rest. To keep them all, say "go, keep the tests".
 
 ## Install
+
+You need one of these AI tools. Type the commands in your computer's terminal.
 
 **Claude Code**
 
@@ -38,15 +48,31 @@ codex plugin add shoot@shoot
 npx skills add koderzi/shoot
 ```
 
-Add `-g` to install it for all your projects. Any other agent that supports skills: copy the `skills/shoot` folder into its skills folder.
+Run it in your project's folder, or add `-g` to install it for all your projects.
+
+**A chat app that takes skills as a file:** put [`SKILL.md`](skills/shoot/SKILL.md) in a folder named `shoot`, zip the folder, and upload it in the app's skill settings.
+
+**Any other agent that supports skills:** copy the `skills/shoot` folder into its skills folder.
 
 ## Use
+
+Open your AI tool in your project's folder (close it first if it was open), and type this in its chat:
 
 ```
 /shoot make a landing page for my bakery app
 ```
 
 In Claude Code the full name is `/shoot:shoot`. In Codex, type `$` and pick `shoot`. Anywhere else, ask for the "shoot" skill.
+
+From a real test run, shortened:
+
+> **You:** /shoot some invoices show the wrong total, fix it
+>
+> **Shoot:** Half cents are rounded down, but your README says up: INV-1007 shows 3.20 and should show 3.22. 1. Is that the kind you saw? If not, which invoice, and what should it show? 2. Does a voucher come off after VAT? I recommend yes, as now.
+>
+> **You:** 1. Yes. 2. No, before VAT. INV-1012 should be 108.00.
+>
+> **Shoot:** INV-1007 will show 3.22 and INV-1012 108.00. I will change three code files, their tests and the README, and delete 21 useless tests, listed below. Say "go" to start.
 
 ## Privacy
 
@@ -64,18 +90,20 @@ The skill checks this repo once per chat and tells you when there is a new versi
 
 To let Claude Code update it in the background: run `/plugin`, open the **Marketplaces** tab, select `shoot` and turn on auto-update.
 
-## Maintain
+## For maintainers
 
-To release: change the skill, raise `Version:` in `SKILL.md` and `version` in `.claude-plugin/plugin.json` to the same number, and push to `master`. Users only get an update when both change.
+To release: change the skill, raise `Version:` in `SKILL.md` and `version` in `.claude-plugin/plugin.json` to the same number, run `claude plugin validate .`, and push to `master`. Users only get an update when both numbers change.
 
-The lean rule started from ponytail's ultra level and the skill scout from find-skills. Both are now this skill's own text, so bring over useful upstream changes by hand. Last reviewed:
+The lean rule, the fault list and the review started from ponytail (its ultra level, audit and review), and the skill scout from find-skills. All are now this skill's own text, so bring over useful upstream changes by hand. Last reviewed:
 
 | Source | Commit | Changes since |
 |---|---|---|
-| [ponytail](https://github.com/DietrichGebert/ponytail) (MIT, © 2026 DietrichGebert) | `c018488` | [compare](https://github.com/DietrichGebert/ponytail/compare/c01848810e99...HEAD), [file history](https://github.com/DietrichGebert/ponytail/commits/HEAD/skills/ponytail/SKILL.md) |
-| [find-skills](https://github.com/vercel-labs/skills) (MIT, © 2026 Vercel, Inc.) | `cf40f6e` | [compare](https://github.com/vercel-labs/skills/compare/cf40f6eb937e...HEAD), [file history](https://github.com/vercel-labs/skills/commits/HEAD/skills/find-skills/SKILL.md) |
+| [ponytail](https://github.com/DietrichGebert/ponytail) (MIT, © 2026 DietrichGebert) | `c018488` | [compare](https://github.com/DietrichGebert/ponytail/compare/c01848810e99...HEAD), [history](https://github.com/DietrichGebert/ponytail/commits/HEAD/skills) |
+| [find-skills](https://github.com/vercel-labs/skills) (MIT, © 2026 Vercel, Inc.) | `cf40f6e` | [compare](https://github.com/vercel-labs/skills/compare/cf40f6eb937e...HEAD), [history](https://github.com/vercel-labs/skills/commits/HEAD/skills/find-skills/SKILL.md) |
 
 After a review, update the commit and links in this table.
+
+The questions, the test clean-up and the wording also draw on [grilling](https://www.skills.sh/mattpocock/skills/grilling), [test-audit](https://www.skills.sh/t0msilver/skills/test-audit), [test-diet](https://www.skills.sh/legout/skills/test-diet), [prune-tests](https://www.skills.sh/caldoai/skills/prune-tests) and [writing-for-agents](https://www.skills.sh/mattpocock/skills/writing-for-agents).
 
 ## License
 

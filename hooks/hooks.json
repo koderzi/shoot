@@ -4,7 +4,7 @@
     "UserPromptExpansion": [
       {
         "matcher": "^shoot:shoot$",
-        "hooks": [{ "type": "command", "command": "bash \"${CLAUDE_PLUGIN_ROOT}/skills/shoot/work.sh\" update", "timeout": 150 }]
+        "hooks": [{ "type": "command", "command": "bash \"${CLAUDE_PLUGIN_ROOT}/skills/shoot/update.sh\"", "timeout": 150 }]
       }
     ]
   }

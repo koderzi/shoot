@@ -9,7 +9,7 @@ It is a sharpshooter, but for prompts. A sharpshooter does not win by firing mor
 Most prompts are fired from the hip: a few quick words, a decent result, then round after round of "no, not like that". Shoot takes aim first:
 
 1. **Find the target.** It reads what your task touches, looks for faults in it, and asks you one to four short questions: first what should be different afterwards, unless you said so, then the rest. Most come with a suggested answer, so "yes" is often enough. If you don't know, say "you decide".
-2. **Pick the gear.** With your answers in mind, it searches [skills.sh](https://skills.sh) for skills (instruction files for AI tools) that others have published for this kind of work. Anyone can publish there, so it leaves out those rated high or critical risk, reads the best, and shows you in a table which it uses and why. For a small fix often none fits, and it says so. Only mechanical work, such as a rename, skips the search. Of its own know-how, it loads only what the task needs: code and data, pages, or texts.
+2. **Pick the gear.** With your answers in mind, it searches [skills.sh](https://skills.sh) for skills (instruction files for AI tools) that others have published for this kind of work. Anyone can publish there, so it leaves out those rated high or critical risk, reads the best, and shows you in a table which it uses and why. For a small fix often none fits, and it says so. Only mechanical work, such as a rename, skips the search.
 3. **Line it up.** It writes the full prompt, with one clear direction and a quality bar you can check. What you need to decide stands at the end: what you will get, what will be changed, deleted, downloaded and committed (saved in Git), and what Shoot decided for you.
 4. **Wait for your call.** Nothing changes until you say "go". To change the plan, say what is wrong. If you want only the prompt, say "only the prompt".
 5. **Check the hit.** It runs your project's own tests on your machine, not on GitHub, and in a copy of the project with a copy of its data. For code, it compares old and new results on your real records. Then it reviews the change and fixes what misses.
@@ -22,13 +22,13 @@ Before Shoot changes or deletes files that Git has not saved, it copies them to 
 
 ### It also cleans up your tests
 
-Tests are small programs that check your code. Whenever a task changes code, Shoot goes through the test files it finds, looks for tests that catch nothing, such as a copy of another test, and shows you their names before you say "go". Small models sometimes only say how many. If it is not sure about one, or Git has not saved it, that test stays. So in a project without Git, none are removed. In a very large project it may stop early, and tells you where.
+Tests are small programs that check your code. Whenever a task changes code, Shoot goes through the test files it finds, looks for tests that catch nothing, such as a copy of another test, and shows you their names before you say "go". If it is not sure about one, or Git has not saved it, that test stays. So in a project without Git, none are removed. In a very large project it may stop early, and tells you where.
 
 They are removed in a commit of their own, so your agent can bring them back without losing the rest. To keep them all, say "go, keep the tests".
 
 ## Install
 
-You need one of these AI tools. Version 2 was tested with whole tasks only in Claude Code on Linux; in Codex only installing and updating were tested. Its scripts also pass their tests with the Bash version and the kind of tools a Mac has, but nobody has tried them on a real Mac or on Windows yet. Use a large model if you can: the smallest one makes more mistakes. Check sums of money yourself, whatever the model.
+You need one of these AI tools. This version was tested with whole tasks only in Claude Code on Linux. Nobody has tried it on a real Mac or on Windows yet, or with whole tasks in Codex. Use a large model if you can: the smallest one makes more mistakes. Check sums of money yourself, whatever the model.
 
 Type the commands in your computer's terminal. If one says that Git was not found, install [Git](https://git-scm.com/downloads) (free), open a new terminal and try again.
 
@@ -119,7 +119,7 @@ Shoot keeps itself up to date. When you call it, a small script compares your ve
 | Claude Code or Codex plugin | runs the app's own update command |
 | `npx skills`, or a copied folder | replaces Shoot's own files, also if you changed them; other files in the folder stay |
 | A folder that is saved in your own project's Git | nothing: you get one line that says there is a new version |
-| Uploaded to a chat app | nothing, if the app gives it no internet: upload the new version again |
+| Uploaded to a chat app | nothing, if the app gives it no internet or runs no scripts: upload the new version again |
 
 `/shoot update` checks at once and installs a newer version right away. An update changes instructions that run on your machine. If you want to [read the changes](https://github.com/koderzi/shoot/commits/master) first, set the environment variable `SHOOT_NO_UPDATE=1`, do not use `/shoot update`, and update by hand:
 
@@ -134,33 +134,23 @@ Shoot keeps itself up to date. When you call it, a small script compares your ve
 Shoot has no server, account or tracking of its own, and its author receives nothing from you. It does use the internet for these things:
 
 - **Update:** it reads this repo's version from GitHub and downloads a newer one, as described above.
-- **Skill search:** after your answers, for every task that is more than mechanical, unless you say "no skill search". It sends general search terms of one to three words to [skills.sh](https://skills.sh), and is told to leave out names, code and project details. It asks the same site how risky each skill is and leaves out those with high or critical risk. It reads the best ones without installing them, and deletes their texts when the work is done, or at a later search if you stop at the plan.
+- **Skill search:** after your answers, for every task that is more than mechanical, unless you say "no skill search". It sends general search terms of one or two words to [skills.sh](https://skills.sh), and is told to leave out names, code and project details. It asks the same site how risky the best ones are and leaves out those with high or critical risk. It reads the chosen ones without installing them; copies may stay in your computer's temporary folder. The `skills` tool it uses for this sends its own anonymous usage data; set `DISABLE_TELEMETRY=1` to turn that off.
 - **Research:** when a task needs it, your agent may search the web or open pages.
 - **The work:** after your "go" it may download what the work and its tests need, such as fonts or a small test driver. The plan lists it. It uploads or publishes your work, sends messages or installs a skill only if the plan says so.
 
-To find the cause of a wrong number, your agent reads your data, as it would without Shoot. The first overview Shoot gives it hides the passwords and keys it recognises in settings, code and tables, and contact details in tables and data files. It may miss one. Contact details in code and most settings files are shown, and so are notes and other plain text.
+To find the cause of a wrong number, your agent reads your data, as it would without Shoot. It is told never to print a password or key.
 
-The copies in which Shoot runs your code use copied data and made-up keys, and databases, mail and similar servers named in your settings file (`.env`) are switched off there, if the address is written in one of the usual ways. These stay real in a copy:
-
-- data that your code keeps in your home folder or at a full path outside the project
-- plain web addresses in `.env`, also those of programs on your own computer; Shoot marks them for your agent
-- addresses, passwords and keys written in your code; Shoot names the files in which it finds a database address or a well-known kind of key, but does not look for others
-- logins that other tools keep in your home folder
-
-Programs that your project starts at every commit (Git hooks) do not run in your real folder, except those that check or write the commit message; your agent runs the other checks in a copy.
+It is also told to run tests and trials only in a copy of your project, with a copy of the data and made-up keys, and with real databases, mail and other servers switched off. These are instructions to your agent, not a lock.
 
 Those sites, and the AI app you run Shoot in, have their own privacy policies.
 
 ## What is in it
 
-| File in [`skills/shoot`](skills/shoot) | What it is |
+| File | What it is |
 |---|---|
-| `SKILL.md` | the way of working; always loaded |
-| `code.md`, `pages.md`, `texts.md`, `tests.md` | know-how; only what the task needs is loaded |
-| `work.sh`, with `data.py` | the routine work as a script: first look, skill search, copies, branches, commits, backups, comparison, update |
-| `page-check.mjs` | measures a finished page in a real browser |
-
-The scripts need what most computers have: Bash, Perl, curl and Git (on Windows all four come with Git), and Python or Node.js for data and pages. Where one is missing, your agent does that part by hand. [`hooks/hooks.json`](hooks/hooks.json) runs the update when you call Shoot in Claude Code.
+| [`skills/shoot/SKILL.md`](skills/shoot/SKILL.md) | the whole skill |
+| [`skills/shoot/update.sh`](skills/shoot/update.sh) | the automatic update; needs Bash, Perl, curl and Git (on Windows all four come with Git) |
+| [`hooks/hooks.json`](hooks/hooks.json) | runs the update when you call Shoot in Claude Code |
 
 ## For maintainers
 

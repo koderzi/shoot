@@ -1,6 +1,6 @@
 {
   "name": "shoot",
-  "description": "Asks what matters, turns a rough task into an expert-level prompt, then does the work and tests it on your machine when you say go.",
+  "description": "Turns a rough task into an expert-level prompt, backed by the best combination of specialist skills.",
   "author": { "name": "koderzi", "url": "https://github.com/koderzi" },
   "repository": "https://github.com/koderzi/shoot",
   "license": "MIT",

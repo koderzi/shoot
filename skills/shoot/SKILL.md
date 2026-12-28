@@ -6,7 +6,7 @@ license: MIT
 
 # Shoot
 
-Version: 1.0.0
+Version: 2.0.1
 
 Turn the user's rough task into a prompt whose result an expert in the field would be proud of. Write the prompt and get a "go" before doing the task itself.
 

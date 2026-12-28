@@ -1,7 +1,7 @@
 {
   "name": "shoot",
   "displayName": "Shoot",
-  "version": "1.0.0",
+  "version": "2.0.1",
   "description": "Turns a rough task into an expert-level prompt, backed by the best combination of specialist skills.",
   "author": { "name": "koderzi", "url": "https://github.com/koderzi" },
   "homepage": "https://github.com/koderzi/shoot",

@@ -8,7 +8,7 @@ It is a sharpshooter, but for prompts. A sharpshooter does not win by firing mor
 
 Most prompts are fired from the hip: a few quick words, a decent result, then round after round of "no, not like that". Shoot takes aim first:
 
-1. **Find the target.** It reads what your task touches, looks for faults in it, and asks you one to four short questions: first what should be different afterwards, unless you said so, then the rest. Most come with a suggested answer, so "yes" is often enough. If you don't know, say "you decide".
+1. **Find the target.** It reads what your task touches, looks for faults in it, and asks you two kinds of short questions: does each part of your request need to exist, or can it be smaller, and what is still open? It goes on in rounds until nothing important is left to guess; say "enough" to stop earlier. A clear task gets one question. Most come with a suggested answer, so "yes" is often enough. If you don't know, say "you decide".
 2. **Pick the gear.** With your answers in mind, it searches [skills.sh](https://skills.sh) for skills (instruction files for AI tools) that others have published for this kind of work. Anyone can publish there, so it leaves out those rated high or critical risk, reads the best, and shows you in a table which it uses and why. For a small fix often none fits, and it says so. Only mechanical work, such as a rename, skips the search.
 3. **Line it up.** It writes the full prompt, with one clear direction and a quality bar you can check. What you need to decide stands at the end: what you will get, what will be changed, deleted, downloaded and committed (saved in Git), and what Shoot decided for you.
 4. **Wait for your call.** Nothing changes until you say "go". To change the plan, say what is wrong. If you want only the prompt, say "only the prompt".
@@ -36,13 +36,13 @@ They are removed in a commit of their own, so your agent can bring them back wit
 
 ## Always on
 
-In Claude Code, Shoot's way of working is active in every session, without `/shoot`. For each task that makes or changes something, your agent looks for the smallest answer, looks for faults in what the task touches, asks what it cannot find out, searches for a fitting skill, tests on your machine and reviews its own change. A plain question gets a plain answer.
+In Claude Code, Shoot's way of working is active in every session, without `/shoot`. For each task that makes or changes something, your agent looks for the smallest answer, looks for faults in what the task touches, asks whether each part is needed and what it cannot find out, searches for a fitting skill, tests on your machine and reviews its own change. A plain question gets a plain answer.
 
 `/shoot` adds the rest: the full written prompt, the plan, and waiting for your "go". Without `/shoot`, your request and your answers are the "go". Your agent still asks before it deletes a test or your data, and before it pushes, publishes or sends anything.
 
 - **Off for this chat:** say "shoot off". "Shoot on" brings it back.
 - **Off for good:** set the environment variable `SHOOT_ALWAYS=0`. `/shoot` still works.
-- **The price:** about 260 words at the start of each session, and once more the whole skill, about 2,400 words, when the first real task comes. Tasks take longer than without it.
+- **The price:** about 320 words at the start of each session, and once more the whole skill, about 2,600 words, when the first real task comes. Tasks take longer than without it.
 - **Similar plugins,** such as ponytail: switch them off, or your agent follows two sets of rules.
 
 In other apps only `/shoot` works by itself. To try the rest there, add this line to your `AGENTS.md`, with the real folder; nobody has tested it yet: `At the start of each session, run "bash <folder of the shoot skill>/always.sh" and work by what it prints.`

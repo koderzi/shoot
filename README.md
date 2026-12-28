@@ -74,41 +74,48 @@ Here is a real run on the small website of a sample choir, with an AI playing Mo
 
 > **You:** /shoot people keep forgetting their password, add a way to reset it
 >
-> **Shoot:** I understand: members who forget their password should be able to choose a new one themselves.
+> **Shoot:** I understood: members who forget their password should get back in by themselves, without ringing Moira.
 >
-> 1. What happens today when someone forgets, what should be different, and what must never happen?
-> 2. I'd email a link that works once, for one hour. They'd type their login name, because five pairs share an email address. This covers 128 of 130 active members; Alan Hurst and Arthur Quirk have no email and would ring Moira. OK?
-> 3. What is the site's web address, and does it run on Apache?
-> 4. The member database may be downloadable by anyone. Shall I block that too? I recommend yes.
+> 1. What happens today when someone forgets, and what must not happen with the new way?
+> 2. My plan: "Forgot your password?" emails a link that works once, for one hour. Five pairs of members share an email address, so members type their login name and the email names whose password it resets. Two have no email and still ring Moira. Right?
+> 3. What is the site's exact web address? The link needs it.
 >
-> **You:** 1. Three or four a week ring me and I type a new password into the members' list, and I want that to stop. People who've left must never get back in, nobody outside must be able to find out who's in the choir, and nothing should change for people who know their password. 2. A link is fine, and those without email can ring me, but lots of members don't remember their login name, only their email address (and yes, some couples share one). 3. You decide, my nephew built the page. 4. Yes, please block it.
+> **You:** 1. They ring me, three or four a week, and I type a new password for them in the members' list. People who've left the choir mustn't get back in, nobody outside must be able to find out who's in it, and nothing should change for those who know their password.
+> 2. Not quite: many of them don't remember their login name either, only their email address.
+> 3. You decide, I don't know that sort of thing (my nephew built the page).
 >
 > **Shoot:** *(the full plan, and below it:)*
 >
-> | Skill | Job here | Why this one | Source, installs |
-> |---|---|---|---|
-> | email-and-password-best-practices (lead) | Safe links, no leaks | Covers exactly this flow; its code is for another system, so only its rules are used | better-auth/skills, 54,134 |
-> | ux-writing | Words on the pages and in the email | Members must manage without ringing | owl-listener/designer-skills, 3,074 |
+> | Skill | Its job here | Why this one | Source | Installs |
+> |---|---|---|---|---|
+> | security-ux (lead) | Clear steps and wording | Members must manage alone | aladicf/better-web-ui | 711 |
+> | email-and-password-best-practices | Gives nothing away | You want membership kept private | better-auth/skills | 54,134 |
 >
-> Left out for its high or critical risk: `hunt-forgot-password`. No bloated tests to delete.
+> Left out for its critical risk rating: `hunt-forgot-password`.
+>
+> **Tests to delete:** none. All four existing checks are useful.
 >
 > **Summary**
 >
-> Members type their email or login name and get a link to choose a new password. Two skills shape its safety and wording.
+> **Members get:** "Forgot your password or login name?", then an emailed code and their login name. Two skills shape the wording and privacy.
 >
-> - **Changes:** two new pages, login checks, a table for links, database blocking, tests, README. Saved on a separate branch; nothing deleted, downloaded or published.
-> - **Serious, not included:** pressing "Set" with an empty box gives that member a blank password. Also, members share just six passwords, about 24 people each. Fix: refuse blanks; everyone resets.
-> - **Still needed:** your site's web address.
+> **Changes:** the login page, `lib/auth.php`, styling, tests, README; new `reset.php` and a lock on the member file. Saved (committed) on a separate branch. Nothing deleted or downloaded.
 >
-> Send the address and say "go".
+> **Serious:** your member list may be downloadable now. The lock works only on some web hosts, so your nephew must check.
 >
-> **You:** go. I'll have to ask my nephew for the exact web address, so I'll send that on when I have it.
+> **Still needed:** he puts it online, without overwriting the live member file.
 >
-> **Shoot:** *(what was tested, what was not, and the older faults; then:)*
+> Say "go" to start.
 >
-> Members can get their login name and a link by email. Couples get one link each. People who left are kept out, even if still logged in. The skills shaped the link safety and the wording. Nothing was deleted.
+> **You:** go
 >
-> **It is not live, and stays off until the address is in.** *(Then three steps for putting it online.)*
+> **Shoot:** *(what was tested, what was not, and one limit; then:)*
+>
+> Members can now get back in with only their email address. *security-ux* shaped the clear steps; *email-and-password-best-practices* keeps membership private. People who left get no code. Nothing was deleted.
+>
+> I also decided: a failed login now points to the new link, not your phone number.
+>
+> *(Then three steps for the nephew who puts it online.)*
 
 ## Update
 

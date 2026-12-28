@@ -42,7 +42,10 @@ Shoot can also work without `/shoot`. This is off until you switch it on:
 |---|---|
 | `/shoot on` | on in this session only |
 | `/shoot on all` | on in every session, now and later |
-| `/shoot off` | off, now and later; `/shoot` still works |
+| `/shoot off` | off in this session only |
+| `/shoot off all` | off in every session, now and later |
+
+`/shoot` with a task works in each of these.
 
 While it is on, for each task that makes or changes something, your agent looks for the smallest answer, looks for faults in what the task touches, asks whether each part is needed and what it cannot find out, searches for a fitting skill, tests on your machine and reviews its own change. A plain question gets a plain answer.
 
@@ -50,7 +53,7 @@ While it is on, for each task that makes or changes something, your agent looks 
 
 - **What it does unasked:** in a project with Git, each task that changes something lands on a new branch and is committed there. Shoot also looks for its own updates, at most once an hour.
 - **Where it is saved:** in the small file `.shoot-always` in your home folder, so an update does not reset it. The environment variable `SHOOT_ALWAYS=1` or `0` counts before "on all".
-- **Claude on the web:** each session there starts on a fresh machine, so "on all" needs a variable in your cloud environment instead. Your agent proposes it and you approve it once. Or add `SHOOT_ALWAYS=1` yourself under "Environment variables". This has not been tested in a real web session yet.
+- **Claude on the web:** each session there starts on a fresh machine, so "on all" needs a variable in your cloud environment instead. Your agent proposes it and you approve it once; "off all" removes it the same way. Or add `SHOOT_ALWAYS=1` yourself under "Environment variables". This has not been tested in a real web session yet.
 - **The price:** about 300 words at the start of each session, and once more the whole skill, about 2,700 words, when the first real task comes. Tasks take longer than without it.
 - **Similar plugins,** such as ponytail: switch them off, or your agent follows two sets of rules.
 

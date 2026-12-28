@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# The always-on switch. "always.sh on" (this session), "on all" (every session) or "off" sets it and says what to do.
+# The always-on switch. "always.sh on" (this session), "on all" (every session), "off" (this session) or "off all" (every session) sets it and says what to do.
 # Without a word it prints the rules if the switch is on, else nothing: a hook runs it when a session starts, resumes, is cleared or compacted.
 # ~/.shoot-always holds "all", "on <session>" or "off <session>". This session's line counts first, then SHOOT_ALWAYS=1 or 0, then "all".
 HERE=$(cd "$(dirname "$0")" && pwd -P)
@@ -34,7 +34,7 @@ case $* in
     fi;;
   on|"on all")
     if [ "$*" = "on all" ]; then
-      save all '.*'; where="in every session, now and later, until /shoot off"
+      save all '.*'; where="in every session, now and later, until /shoot off all"
       [ "$SHOOT_ALWAYS" != 0 ] || where="in this session only: SHOOT_ALWAYS=0 is set and must go before later sessions can start with it"
       [ "$SHOOT_ALWAYS" != 0 ] || save "on $ID" "on $ID"
     elif has all && [ "$SHOOT_ALWAYS" != 0 ]; then save "" "off $ID"; where="in every session, as before"
@@ -45,10 +45,15 @@ case $* in
     [ "$* $CLAUDE_CODE_REMOTE" != "on all true" ] || echo "But this is a cloud session, and its files are gone in the next one. So propose adding SHOOT_ALWAYS=1 to this cloud environment (update_environment), which the user approves. If you lack that tool, or the environment is shared with others, tell the user to add the line under Environment variables in an environment of their own. Until then it is on in this session only: say so."
     echo; rules;;
   off)
+    if [ "$SHOOT_ALWAYS" = 1 ] || has all; then save "off $ID" "(on|off) $ID"; later="Later sessions still start with it on; /shoot off all ends that."
+      [ -n "$ID" ] || later="$later In this one it may come back when a long chat is shortened."
+    else save "" "(on|off) $ID"; later="Later sessions start with it off too."; fi
+    echo "Stop working by Shoot's always-on rules now. Tell the user in one or two sentences: always-on is off in this session, and /shoot still works. $later";;
+  "off all")
     save "" "all|on .*"
     [ "$SHOOT_ALWAYS" != 1 ] || save "off $ID" "off $ID"
     echo "Stop working by Shoot's always-on rules now. Tell the user in one sentence: always-on is off, here and in later sessions; /shoot still works."
     if [ "$CLAUDE_CODE_REMOTE" = true ]; then echo "This is a cloud session: if its environment has the variable SHOOT_ALWAYS, later sessions start with it on. Then propose removing it (update_environment), which the user approves, or tell the user to remove it in the environment's settings."
     elif [ "$SHOOT_ALWAYS" = 1 ]; then echo "But SHOOT_ALWAYS=1 is set on this computer, so later sessions start with it on until the user removes it: say so."; fi;;
-  *) echo "Unknown: $*. Use on, on all or off."; exit 1;;
+  *) echo "Unknown: $*. Use on, on all, off or off all."; exit 1;;
 esac

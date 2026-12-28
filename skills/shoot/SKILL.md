@@ -1,6 +1,6 @@
 ---
 name: shoot
-description: Asks what matters, finds the best skills for the job, turns a rough task into an expert-level prompt, then does the work and tests it on your machine when you say go. Use when the user types /shoot, or asks to write, improve or plan the prompt for a task. "/shoot update" installs the newest version; "/shoot on", "on all" and "off" set whether Shoot stays on without /shoot.
+description: Asks what matters, finds the best skills for the job, turns a rough task into an expert-level prompt, then does the work and tests it on your machine when you say go. Use when the user types /shoot, or asks to write, improve or plan the prompt for a task. "/shoot update" installs the newest version; "/shoot on", "on all", "off" and "off all" set whether Shoot stays on without /shoot.
 license: MIT
 ---
 
@@ -23,7 +23,7 @@ Turn the user's rough task into a result an expert would be proud of. Stop for a
 - **Tests run on this machine.** Never start them on GitHub or wait for them there.
 - **Nothing goes live by itself, however small the change.** "Go" and "merge" are no release. Release only when the user says so; one yes is one release.
 
-Answer a plain question directly. If the task is only "update", run `bash "<this folder>/update.sh" now`, say what it prints and stop. If the task is only "on", "on all" or "off", run `bash "<this folder>/always.sh" <those words>`, do what it says and stop. `<this folder>` is the folder of this file.
+Answer a plain question directly. If the task is only "update", run `bash "<this folder>/update.sh" now`, say what it prints and stop. If the task is only "on", "on all", "off" or "off all", run `bash "<this folder>/always.sh" <those words>`, do what it says and stop. `<this folder>` is the folder of this file.
 
 ## 1. Look
 

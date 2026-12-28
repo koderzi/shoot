@@ -34,6 +34,19 @@ Tests are small programs that check your code. Whenever a task changes code, Sho
 
 They are removed in a commit of their own, so your agent can bring them back without losing the rest. To keep them all, say "go, keep the tests".
 
+## Always on
+
+In Claude Code, Shoot's way of working is active in every session, without `/shoot`. For each task that makes or changes something, your agent looks for the smallest answer, looks for faults in what the task touches, asks what it cannot find out, searches for a fitting skill, tests on your machine and reviews its own change. A plain question gets a plain answer.
+
+`/shoot` adds the rest: the full written prompt, the plan, and waiting for your "go". Without `/shoot`, your request and your answers are the "go". Your agent still asks before it deletes a test or your data, and before it pushes, publishes or sends anything.
+
+- **Off for this chat:** say "shoot off". "Shoot on" brings it back.
+- **Off for good:** set the environment variable `SHOOT_ALWAYS=0`. `/shoot` still works.
+- **The price:** about 260 words at the start of each session, and once more the whole skill, about 2,400 words, when the first real task comes. Tasks take longer than without it.
+- **Similar plugins,** such as ponytail: switch them off, or your agent follows two sets of rules.
+
+In other apps only `/shoot` works by itself. To try the rest there, add this line to your `AGENTS.md`, with the real folder; nobody has tested it yet: `At the start of each session, run "bash <folder of the shoot skill>/always.sh" and work by what it prints.`
+
 ## Install
 
 You need one of these AI tools. This version was tested with whole tasks only in Claude Code on Linux. Nobody has tried it on a real Mac or on Windows yet, or with whole tasks in Codex. Use a large model if you can: the smallest one makes more mistakes. Check sums of money yourself, whatever the model.
@@ -149,7 +162,7 @@ Shoot keeps itself up to date. When you call it, a small script compares your ve
 Shoot has no server, account or tracking of its own, and its author receives nothing from you. It does use the internet for these things:
 
 - **Update:** it reads this repo's version from GitHub and downloads a newer one, as described above.
-- **Skill search:** after your answers, for every task that is more than mechanical, unless you say "no skill search". It sends general search terms of one or two words to [skills.sh](https://skills.sh), and is told to leave out names, code and project details. It asks the same site how risky the best ones are and leaves out those with high or critical risk. It reads the chosen ones without installing them; copies may stay in your computer's temporary folder. The `skills` tool it uses for this sends its own anonymous usage data; set `DISABLE_TELEMETRY=1` to turn that off.
+- **Skill search:** for every task that is more than mechanical, also without `/shoot` where Shoot is always on, unless you say "no skill search". It sends general search terms of one or two words to [skills.sh](https://skills.sh), and is told to leave out names, code and project details. It asks the same site how risky the best ones are and leaves out those with high or critical risk. It reads the chosen ones without installing them; copies may stay in your computer's temporary folder. The `skills` tool it uses for this sends its own anonymous usage data; set `DISABLE_TELEMETRY=1` to turn that off.
 - **Research:** when a task needs it, your agent may search the web or open pages.
 - **The work:** after your "go" it may download what the work and its tests need, such as fonts or a small test driver. The plan lists it. It uploads or publishes your work, sends messages or installs a skill only if the plan says so.
 
@@ -165,7 +178,8 @@ Those sites, and the AI app you run Shoot in, have their own privacy policies.
 |---|---|
 | [`skills/shoot/SKILL.md`](skills/shoot/SKILL.md) | the whole skill |
 | [`skills/shoot/update.sh`](skills/shoot/update.sh) | the automatic update; needs Bash, Perl, curl and Git (on Windows all four come with Git) |
-| [`hooks/hooks.json`](hooks/hooks.json) | runs the update when you call Shoot in Claude Code |
+| [`skills/shoot/always.sh`](skills/shoot/always.sh) | the rules for every session, without `/shoot` |
+| [`hooks/hooks.json`](hooks/hooks.json) | in Claude Code, prints those rules when a session starts, and runs the update when you call Shoot |
 
 ## For maintainers
 

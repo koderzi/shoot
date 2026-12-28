@@ -26,7 +26,7 @@ Before Shoot changes or deletes files that Git has not saved, it copies them to 
 
 Some projects release every push or merge by themselves. When Shoot finds that, it tells you before it pushes or merges, and offers to change it so that a release starts by hand. It cannot always see this: a host such as Vercel can be set up outside your files.
 
-If your project has rules of its own (`CLAUDE.md`, `AGENTS.md` or `CONTRIBUTING.md`), they come before Shoot's.
+If your project has rules of its own (`CLAUDE.md`, `AGENTS.md` or `CONTRIBUTING.md`), they come before Shoot's on how to work. They cannot switch off what protects you: waiting for your "go", your data, your keys and releases.
 
 ### It also cleans up your tests
 
@@ -36,16 +36,30 @@ They are removed in a commit of their own, so your agent can bring them back wit
 
 ## Always on
 
-In Claude Code, Shoot's way of working is active in every session, without `/shoot`. For each task that makes or changes something, your agent looks for the smallest answer, looks for faults in what the task touches, asks whether each part is needed and what it cannot find out, searches for a fitting skill, tests on your machine and reviews its own change. A plain question gets a plain answer.
+Shoot can also work without `/shoot`. This is off until you switch it on:
 
-`/shoot` adds the rest: the full written prompt, the plan, and waiting for your "go". Without `/shoot`, your request and your answers are the "go". Your agent still asks before it deletes a test or your data, and before it pushes, publishes or sends anything.
+| You type | What happens |
+|---|---|
+| `/shoot on` | on in this session only |
+| `/shoot on all` | on in every session, now and later |
+| `/shoot off` | off in this session only |
+| `/shoot off all` | off in every session, now and later |
 
-- **Off for this chat:** say "shoot off". "Shoot on" brings it back.
-- **Off for good:** set the environment variable `SHOOT_ALWAYS=0`. `/shoot` still works.
-- **The price:** about 330 words at the start of each session, and once more the whole skill, about 2,700 words, when the first real task comes. Tasks take longer than without it.
+`/shoot` with a task works in each of these.
+
+While it is on, for each task that makes or changes something, your agent looks for the smallest answer, looks for faults in what the task touches, asks whether each part is needed and what it cannot find out, searches for a fitting skill, tests on your machine and reviews its own change. A plain question gets a plain answer.
+
+`/shoot` adds the rest: the full written prompt, the plan, and waiting for your "go". Without `/shoot`, your request and your answers are the "go". Your agent still asks before it deletes a test or your data, and before it pushes, publishes or sends anything. If nobody can answer, as in a scheduled job, it takes its own recommendations, does the work and lists them, but leaves those things undone.
+
+- **What it does unasked:** in a project with Git, each task that changes something lands on a new branch and is committed there. Shoot also looks for its own updates, at most once an hour.
+- **Where it is saved:** in the small file `.shoot-always` in your home folder, so an update does not reset it. The environment variable `SHOOT_ALWAYS=1` or `0` counts before "on all".
+- **Claude on the web:** each session there starts on a fresh machine, so "on all" needs a variable in your cloud environment instead. Your agent proposes it and you approve it once; "off all" removes it the same way. Or add `SHOOT_ALWAYS=1` yourself under "Environment variables". This has not been tested in a real web session yet.
+- **The price:** about 300 words at the start of each session, and once more the whole skill, about 2,700 words, when the first real task comes. Tasks take longer than without it.
 - **Similar plugins,** such as ponytail: switch them off, or your agent follows two sets of rules.
 
-In other apps only `/shoot` works by itself. To try the rest there, add this line to your `AGENTS.md`, with the real folder; nobody has tested it yet: `At the start of each session, run "bash <folder of the shoot skill>/always.sh" and work by what it prints.`
+**Codex** can load the same start script, but only after you trust it: type `/hooks`. Nobody has tested always-on there yet, and "on" may end when a long chat is shortened; "on all" does not.
+
+In other apps, use "on all" and add this line to your `AGENTS.md`, with the real folder; nobody has tested this either: `At the start of each session, run "bash <folder of the shoot skill>/always.sh" and work by what it prints.`
 
 ## Install
 
@@ -91,7 +105,7 @@ Open your AI tool in your project's folder (close it first if it was open). For 
 
 In Claude Code, type `/shoot:shoot` wherever this page says `/shoot`. In Codex, type `$` and pick `shoot`. Anywhere else, ask for the "shoot" skill.
 
-Here is a real run on the small website of a sample choir, with an AI playing Moira, its secretary. Only the full plan in the middle, and the start and the end of the last message, are left out. Shoot worked for three minutes in all.
+Here is a real run of version 2.1.0, which asked all its questions in one message, on the small website of a sample choir, with an AI playing Moira, its secretary. Only the full plan in the middle, and the start and the end of the last message, are left out. Shoot worked for three minutes in all.
 
 > **You:** /shoot people keep forgetting their password, add a way to reset it
 >
@@ -140,7 +154,7 @@ Here is a real run on the small website of a sample choir, with an AI playing Mo
 
 ## Update
 
-Shoot keeps itself up to date. When you call it, a small script compares your version with this repo, at most once an hour. If yours is the newest, neither you nor your agent hears about it. If there is a newer one, it is installed first, and your agent works with it right away.
+Shoot keeps itself up to date. When you call it, or when always-on starts on a task, a small script compares your version with this repo, at most once an hour. If yours is the newest, neither you nor your agent hears about it. If there is a newer one, it is installed first, and your agent works with it right away.
 
 | Installed as | What the update does |
 |---|---|
@@ -162,9 +176,9 @@ Shoot keeps itself up to date. When you call it, a small script compares your ve
 Shoot has no server, account or tracking of its own, and its author receives nothing from you. It does use the internet for these things:
 
 - **Update:** it reads this repo's version from GitHub and downloads a newer one, as described above.
-- **Skill search:** for every task that is more than mechanical, also without `/shoot` where Shoot is always on, unless you say "no skill search". It sends general search terms of one or two words to [skills.sh](https://skills.sh), and is told to leave out names, code and project details. It asks the same site how risky the best ones are and leaves out those with high or critical risk. It reads the chosen ones without installing them; copies may stay in your computer's temporary folder. The `skills` tool it uses for this sends its own anonymous usage data; set `DISABLE_TELEMETRY=1` to turn that off.
+- **Skill search:** for every task that is more than mechanical, also without `/shoot` while always-on is on, unless you say "no skill search". It sends general search terms of one or two words to [skills.sh](https://skills.sh), and is told to leave out names, code and project details. It asks the same site how risky the best ones are and leaves out those with high or critical risk. It reads the chosen ones without installing them; copies may stay in your computer's temporary folder. The `skills` tool it uses for this sends its own anonymous usage data; set `DISABLE_TELEMETRY=1` to turn that off.
 - **Research:** when a task needs it, your agent may search the web or open pages.
-- **The work:** after your "go" it may download what the work and its tests need, such as fonts or a small test driver. The plan lists it. It uploads or publishes your work, sends messages or installs a skill only if the plan says so.
+- **The work:** after your "go" it may download what the work and its tests need, such as fonts or a small test driver. The plan lists it. It uploads or publishes your work, sends messages or installs a skill only if the plan says so or, with always-on, you say so.
 
 To find the cause of a wrong number, your agent reads your data, as it would without Shoot. It is told never to print a password or key.
 
@@ -178,8 +192,8 @@ Those sites, and the AI app you run Shoot in, have their own privacy policies.
 |---|---|
 | [`skills/shoot/SKILL.md`](skills/shoot/SKILL.md) | the whole skill |
 | [`skills/shoot/update.sh`](skills/shoot/update.sh) | the automatic update; needs Bash, Perl, curl and Git (on Windows all four come with Git) |
-| [`skills/shoot/always.sh`](skills/shoot/always.sh) | the rules for every session, without `/shoot` |
-| [`hooks/hooks.json`](hooks/hooks.json) | in Claude Code, prints those rules when a session starts, and runs the update when you call Shoot |
+| [`skills/shoot/always.sh`](skills/shoot/always.sh) | the always-on switch and its rules |
+| [`hooks/hooks.json`](hooks/hooks.json) | prints those rules when a session starts, if you switched them on, and, in Claude Code, runs the update when you call Shoot |
 
 ## For maintainers
 

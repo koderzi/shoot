@@ -1,5 +1,5 @@
 {
-  "description": "Keeps Shoot's rules active in every session (SHOOT_ALWAYS=0 switches that off). When you call Shoot, installs a newer version first if there is one (SHOOT_NO_UPDATE=1 switches that off).",
+  "description": "When a session starts, prints Shoot's rules if you switched always-on on (/shoot on or on all); else nothing. When you call Shoot, installs a newer version first if there is one (SHOOT_NO_UPDATE=1 switches that off).",
   "hooks": {
     "SessionStart": [
       {

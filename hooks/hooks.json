@@ -1,0 +1,11 @@
+{
+  "description": "When you call Shoot, installs a newer version first if there is one. Silent otherwise. SHOOT_NO_UPDATE=1 switches it off.",
+  "hooks": {
+    "UserPromptExpansion": [
+      {
+        "matcher": "^shoot:shoot$",
+        "hooks": [{ "type": "command", "command": "bash \"${CLAUDE_PLUGIN_ROOT}/skills/shoot/update.sh\"", "timeout": 150 }]
+      }
+    ]
+  }
+}

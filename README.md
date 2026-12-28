@@ -1,8 +1,6 @@
 # Shoot
 
-Turns a rough task into an expert-level prompt, then carries it out when you say "go".
-
-It cuts what the task does not need, finds the best combination of specialist skills for what is left, works their best rules into the prompt, and sets a quality bar the finished work must pass. Everything is in one file: [`skills/shoot/SKILL.md`](skills/shoot/SKILL.md).
+Turns a rough task into an expert-level prompt, backed by the best skills that others have published for it. When you say "go", it does the work and tests it on your machine.
 
 ## Why "Shoot"
 
@@ -10,13 +8,29 @@ It is a sharpshooter, but for prompts. A sharpshooter does not win by firing mor
 
 Most prompts are fired from the hip: a few quick words, a decent result, then round after round of "no, not like that". Shoot takes aim first:
 
-1. **Find the target.** It reads the files your task touches, works out who the result is for, and cuts what is not needed.
-2. **Pick the gear.** It searches public skills for the kinds of expertise that decide the quality, and combines the best of them.
-3. **Line it up.** It writes the full prompt, with one clear direction and a quality bar you can check.
-4. **Wait for your call.** You see the prompt first. Nothing is built until you say "go".
-5. **Check the hit.** It tests the result against the quality bar and fixes what misses.
+1. **Find the target.** It reads what your task touches, looks for faults in it, and asks you one to four short questions: first what should be different afterwards, unless you said so, then the rest. Most come with a suggested answer, so "yes" is often enough. If you don't know, say "you decide".
+2. **Pick the gear.** With your answers in mind, it searches [skills.sh](https://skills.sh) for skills (instruction files for AI tools) that others have published for this kind of work. Anyone can publish there, so it leaves out those rated high or critical risk, reads the best, and shows you in a table which it uses and why. For a small fix often none fits, and it says so. Only mechanical work, such as a rename, skips the search.
+3. **Line it up.** It writes the full prompt, with one clear direction and a quality bar you can check. What you need to decide stands at the end: what you will get, what will be changed, deleted, downloaded and committed (saved in Git), and what Shoot decided for you.
+4. **Wait for your call.** Nothing changes until you say "go". To change the plan, say what is wrong. If you want only the prompt, say "only the prompt".
+5. **Check the hit.** It runs your project's own tests on your machine, not on GitHub, and in a copy of the project with a copy of its data. For code, it compares old and new results on your real records. Then it reviews the change and fixes what misses.
+
+A mechanical job such as a rename gets one question, and your "yes" is the "go".
+
+If your project uses Git, the work lands on a new branch: a second version of your project beside the main one. Your folder then shows the new version. The main one stays as it was until you are happy and tell your agent "merge it into my main version". Data that Git does not save, such as a database, changes for real after your "go".
+
+Before Shoot changes or deletes files that Git has not saved, it copies them to `shoot-backups` in your home folder and tells you where. These copies can hold customer data, so delete them when you no longer need them. While it works, do not edit files in the same folder. An AI does not always follow its rules, so keep a backup of your own too.
+
+### It also cleans up your tests
+
+Tests are small programs that check your code. Whenever a task changes code, Shoot goes through the test files it finds, looks for tests that catch nothing, such as a copy of another test, and shows you their names before you say "go". If it is not sure about one, or Git has not saved it, that test stays. So in a project without Git, none are removed. In a very large project it may stop early, and tells you where.
+
+They are removed in a commit of their own, so your agent can bring them back without losing the rest. To keep them all, say "go, keep the tests".
 
 ## Install
+
+You need one of these AI tools. This version was tested with whole tasks only in Claude Code on Linux. Nobody has tried it on a real Mac or on Windows yet, or with whole tasks in Codex. Use a large model if you can: the smallest one makes more mistakes. Check sums of money yourself, whatever the model.
+
+Type the commands in your computer's terminal. If one says that Git was not found, install [Git](https://git-scm.com/downloads) (free), open a new terminal and try again.
 
 **Claude Code**
 
@@ -32,50 +46,133 @@ codex plugin marketplace add koderzi/shoot
 codex plugin add shoot@shoot
 ```
 
+Codex runs commands without internet unless you allow it. Shoot then searches for skills only as far as Codex's own web search reaches, and does not update itself.
+
 **OpenCode, Cursor, Gemini CLI, GitHub Copilot and [many more](https://github.com/vercel-labs/skills/blob/main/docs/agents.md)** (needs Node.js 22.20 or newer)
 
 ```bash
 npx skills add koderzi/shoot
 ```
 
-Add `-g` to install it for all your projects. Any other agent that supports skills: copy the `skills/shoot` folder into its skills folder.
+Run it in your project's folder, or add `-g` to install it for all your projects.
+
+**A chat app that takes skills as a file:** [download this repo](https://github.com/koderzi/shoot/archive/refs/heads/master.zip), unpack it, zip the folder `skills/shoot` in it, and upload that zip in the app's skill settings.
+
+**Any other agent that supports skills:** copy the `skills/shoot` folder into its skills folder.
 
 ## Use
+
+Open your AI tool in your project's folder (close it first if it was open). For something new, make an empty folder, put any notes and pictures in it, and open the tool there. Then type this in its chat:
 
 ```
 /shoot make a landing page for my bakery app
 ```
 
-In Claude Code the full name is `/shoot:shoot`. In Codex, type `$` and pick `shoot`. Anywhere else, ask for the "shoot" skill.
+In Claude Code, type `/shoot:shoot` wherever this page says `/shoot`. In Codex, type `$` and pick `shoot`. Anywhere else, ask for the "shoot" skill.
+
+Here is a real run on the small website of a sample choir, with an AI playing Moira, its secretary. Only the full plan in the middle, and the start and the end of the last message, are left out. Shoot worked for three minutes in all.
+
+> **You:** /shoot people keep forgetting their password, add a way to reset it
+>
+> **Shoot:** I understood: members who forget their password should get back in by themselves, without ringing Moira.
+>
+> 1. What happens today when someone forgets, and what must not happen with the new way?
+> 2. My plan: "Forgot your password?" emails a link that works once, for one hour. Five pairs of members share an email address, so members type their login name and the email names whose password it resets. Two have no email and still ring Moira. Right?
+> 3. What is the site's exact web address? The link needs it.
+>
+> **You:** 1. They ring me, three or four a week, and I type a new password for them in the members' list. People who've left the choir mustn't get back in, nobody outside must be able to find out who's in it, and nothing should change for those who know their password.
+> 2. Not quite: many of them don't remember their login name either, only their email address.
+> 3. You decide, I don't know that sort of thing (my nephew built the page).
+>
+> **Shoot:** *(the full plan, and below it:)*
+>
+> | Skill | Its job here | Why this one | Source | Installs |
+> |---|---|---|---|---|
+> | security-ux (lead) | Clear steps and wording | Members must manage alone | aladicf/better-web-ui | 711 |
+> | email-and-password-best-practices | Gives nothing away | You want membership kept private | better-auth/skills | 54,134 |
+>
+> Left out for its critical risk rating: `hunt-forgot-password`.
+>
+> **Tests to delete:** none. All four existing checks are useful.
+>
+> **Summary**
+>
+> **Members get:** "Forgot your password or login name?", then an emailed code and their login name. Two skills shape the wording and privacy.
+>
+> **Changes:** the login page, `lib/auth.php`, styling, tests, README; new `reset.php` and a lock on the member file. Saved (committed) on a separate branch. Nothing deleted or downloaded.
+>
+> **Serious:** your member list may be downloadable now. The lock works only on some web hosts, so your nephew must check.
+>
+> **Still needed:** he puts it online, without overwriting the live member file.
+>
+> Say "go" to start.
+>
+> **You:** go
+>
+> **Shoot:** *(what was tested, what was not, and one limit; then:)*
+>
+> Members can now get back in with only their email address. *security-ux* shaped the clear steps; *email-and-password-best-practices* keeps membership private. People who left get no code. Nothing was deleted.
+>
+> I also decided: a failed login now points to the new link, not your phone number.
+>
+> *(Then three steps for the nephew who puts it online.)*
+
+## Update
+
+Shoot keeps itself up to date. When you call it, a small script compares your version with this repo, at most once an hour. If yours is the newest, neither you nor your agent hears about it. If there is a newer one, it is installed first, and your agent works with it right away.
+
+| Installed as | What the update does |
+|---|---|
+| Claude Code or Codex plugin | runs the app's own update command |
+| `npx skills`, or a copied folder | replaces Shoot's own files, also if you changed them; other files in the folder stay |
+| A folder that is saved in your own project's Git | nothing: you get one line that says there is a new version |
+| Uploaded to a chat app | nothing, if the app gives it no internet or runs no scripts: upload the new version again |
+
+`/shoot update` checks at once and installs a newer version right away. An update changes instructions that run on your machine. If you want to [read the changes](https://github.com/koderzi/shoot/commits/master) first, set the environment variable `SHOOT_NO_UPDATE=1`, do not use `/shoot update`, and update by hand:
+
+| Installed as | Command |
+|---|---|
+| Claude Code plugin | `claude plugin marketplace update shoot`, then `claude plugin update shoot@shoot`, then restart |
+| Codex plugin | `codex plugin marketplace upgrade shoot`, then a new chat |
+| `npx skills` | `npx skills update shoot` |
 
 ## Privacy
 
 Shoot has no server, account or tracking of its own, and its author receives nothing from you. It does use the internet for these things:
 
-- **Skill search:** it sends one- or two-word general search terms to [skills.sh](https://skills.sh), and is told to leave out names, code and project details. It downloads the skills it finds from their public repos to read them, without installing them. The `skills` tool it uses for this sends its own anonymous usage data; set `DISABLE_TELEMETRY=1` to turn that off.
-- **Update check:** once per chat it reads this repo's `SKILL.md` from GitHub.
+- **Update:** it reads this repo's version from GitHub and downloads a newer one, as described above.
+- **Skill search:** after your answers, for every task that is more than mechanical, unless you say "no skill search". It sends general search terms of one or two words to [skills.sh](https://skills.sh), and is told to leave out names, code and project details. It asks the same site how risky the best ones are and leaves out those with high or critical risk. It reads the chosen ones without installing them; copies may stay in your computer's temporary folder. The `skills` tool it uses for this sends its own anonymous usage data; set `DISABLE_TELEMETRY=1` to turn that off.
 - **Research:** when a task needs it, your agent may search the web or open pages.
+- **The work:** after your "go" it may download what the work and its tests need, such as fonts or a small test driver. The plan lists it. It uploads or publishes your work, sends messages or installs a skill only if the plan says so.
+
+To find the cause of a wrong number, your agent reads your data, as it would without Shoot. It is told never to print a password or key.
+
+It is also told to run tests and trials only in a copy of your project, with a copy of the data and made-up keys, and with real databases, mail and other servers switched off. These are instructions to your agent, not a lock.
 
 Those sites, and the AI app you run Shoot in, have their own privacy policies.
 
-## Update
+## What is in it
 
-The skill checks this repo once per chat and tells you when there is a new version, with the command to get it. It never updates itself. `/shoot update` checks on demand.
+| File | What it is |
+|---|---|
+| [`skills/shoot/SKILL.md`](skills/shoot/SKILL.md) | the whole skill |
+| [`skills/shoot/update.sh`](skills/shoot/update.sh) | the automatic update; needs Bash, Perl, curl and Git (on Windows all four come with Git) |
+| [`hooks/hooks.json`](hooks/hooks.json) | runs the update when you call Shoot in Claude Code |
 
-To let Claude Code update it in the background: run `/plugin`, open the **Marketplaces** tab, select `shoot` and turn on auto-update.
+## For maintainers
 
-## Maintain
+To release: change the skill, raise `Version:` in `SKILL.md` and `version` in `.claude-plugin/plugin.json` to the same number, run `claude plugin validate .`, and push to `master`. Everyone who calls Shoot gets it within the hour, so test before you push. Without the higher number nobody gets it.
 
-To release: change the skill, raise `Version:` in `SKILL.md` and `version` in `.claude-plugin/plugin.json` to the same number, and push to `master`. Users only get an update when both change.
-
-The lean rule started from ponytail's ultra level and the skill scout from find-skills. Both are now this skill's own text, so bring over useful upstream changes by hand. Last reviewed:
+The lean rule, the fault list and the review started from ponytail (its ultra level, audit and review), and the skill search from find-skills. All are now this skill's own text, so bring over useful upstream changes by hand. Last reviewed:
 
 | Source | Commit | Changes since |
 |---|---|---|
-| [ponytail](https://github.com/DietrichGebert/ponytail) (MIT, © 2026 DietrichGebert) | `c018488` | [compare](https://github.com/DietrichGebert/ponytail/compare/c01848810e99...HEAD), [file history](https://github.com/DietrichGebert/ponytail/commits/HEAD/skills/ponytail/SKILL.md) |
-| [find-skills](https://github.com/vercel-labs/skills) (MIT, © 2026 Vercel, Inc.) | `cf40f6e` | [compare](https://github.com/vercel-labs/skills/compare/cf40f6eb937e...HEAD), [file history](https://github.com/vercel-labs/skills/commits/HEAD/skills/find-skills/SKILL.md) |
+| [ponytail](https://github.com/DietrichGebert/ponytail) (MIT, © 2026 DietrichGebert) | `c018488` | [compare](https://github.com/DietrichGebert/ponytail/compare/c01848810e99...HEAD), [history](https://github.com/DietrichGebert/ponytail/commits/HEAD/skills) |
+| [find-skills](https://github.com/vercel-labs/skills) (MIT, © 2026 Vercel, Inc.) | `cf40f6e` | [compare](https://github.com/vercel-labs/skills/compare/cf40f6eb937e...HEAD), [history](https://github.com/vercel-labs/skills/commits/HEAD/skills/find-skills/SKILL.md) |
 
 After a review, update the commit and links in this table.
+
+The questions, the test clean-up and the wording also draw on [grilling](https://www.skills.sh/mattpocock/skills/grilling), [test-audit](https://www.skills.sh/t0msilver/skills/test-audit), [test-diet](https://www.skills.sh/legout/skills/test-diet), [prune-tests](https://www.skills.sh/caldoai/skills/prune-tests) and [writing-for-agents](https://www.skills.sh/mattpocock/skills/writing-for-agents).
 
 ## License
 

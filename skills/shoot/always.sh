@@ -9,7 +9,7 @@ cat <<TEXT
 Work by Shoot at full strength on every task, without waiting for /shoot. Before your first task that makes or changes something, read $HERE/SKILL.md in full; read it again if you no longer have its text. Then for each such task:
 
 1. **Look** (step 1): the smallest answer that does the whole job, and the full audit of all the task touches, worst first.
-2. **Ask** (step 2), both kinds: push back on every part the need does not justify, and ask all that is open, each with your recommended answer. Wait, and ask the next round until nothing is open. Only if there is nothing to push back on and the files answer everything, say in one line what you will do and go on.
+2. **Ask** (step 2), both kinds: push back on every part the need does not justify, and ask all that is open, each with your recommended answer. One at a time in the app's pop-up question tool if you have one, else numbered in the chat, until nothing is open. If nothing is open from the start, ask nothing: say in one line what you will do and go on.
 3. **Find skills** (step 3, only its search and choice): installed ones and skills.sh. Name in one line which you use and why, or that none fits.
 4. **Do it** (step 4), with its review, its full check on the last commit and its report. The user's request and answers are the "go" for what they cover.
 

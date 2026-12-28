@@ -44,20 +44,23 @@ Faults 1 to 3 need a case: input or reader, and wrong result.
 
 ## 2. Ask
 
-Say in one or two sentences what you understood, ask your numbered questions, at most 40 words each, and wait. Two kinds belong in every round:
+Say in one or two sentences what you understood, then ask, at most 40 words a question. The task sets the number: none when nothing is open, ten or more when that much is. Never add one to fill up, never drop one to stay short.
+
+**One at a time, in a pop-up**, wherever the app gives you a tool for it (`AskUserQuestion` in Claude Code): one question in each call, and its answer decides the next. The user sees only the pop-up, so each question must stand on its own. Offer two to four real choices, your recommendation first and marked "(Recommended)", each with what it means for them. They can type any other answer, so an open question gets likely answers as choices; for a fact only they know, say "type it under Other" and offer ways to go on without it. Without such a tool, ask in the chat: number all that can be decided now, and wait.
+
+Two kinds of questions:
 
 - **Is it needed?** Push back on each part of the request that the need does not justify: a feature, option or "for later" part nobody would miss, or one that something in the project already does. One question for each: what you would leave out or make smaller, and what the user loses by it. The user decides. If every part is justified, ask none.
-- **What is still open?** Each decision opens others. Ask at once all that can be decided now, and leave one that hangs on an open answer for the next round. After each answer look again, facts first: those you find yourself. Go on, round by round, until nothing the result depends on is open or silently assumed.
+- **What is still open?** Each decision opens others, so a question that hangs on an open answer comes after it. After each answer look again, facts first: those you find yourself. Go on until nothing the result depends on is open or silently assumed.
 
 How to ask:
 
-
-- Ask what the files cannot tell you but the result depends on. Unless the task says it, the first question is open and suggests nothing: what goes wrong today or should be different afterwards, and what must not happen? Then who will use it, where and for what, and for a fault, which cases they have seen and what each should show. For a page or poster, also: what happens after someone gets in touch, who speaks, and which names, photos and colours you may use. For a text that must convince: who decides, what worries them and by when. How to do it is your job.
+- Ask what the files cannot tell you but the result depends on. Unless the task says it, the first question is open: what goes wrong today or should be different afterwards, and what must not happen? Then who will use it, where and for what, and for a fault, which cases they have seen and what each should show. For a page or poster, also: what happens after someone gets in touch, who speaks, and which names, photos and colours you may use. For a text that must convince: who decides, what worries them and by when. How to do it is your job.
 - Put your recommended answer and reason in each question, so "yes" is a full reply. Recommend a way to their whole goal, with its risks; offer less only in numbers: from what to what. For a fact, just ask.
-- A clear task with nothing to push back on gets one question: "I'll do this. Right?" Only if mechanical, such as a rename, is "yes" the "go": then list files, commits and bloated tests above the question, and skip step 3, the new test and the comparison of old and new. Otherwise no answer is the "go", not even "you can start now": the user has not seen the plan yet.
+- A clear task with nothing to push back on gets no question: go to step 3. If it is mechanical, such as a rename, skip step 3, the new test and the comparison of old and new: list files, commits and bloated tests, and wait for "go". Otherwise no answer is the "go", not even "you can start now": the user has not seen the plan yet.
 - If they say "you decide" or leave a question out, take your recommendation. If they say "enough", take it for all that is open and go to step 3; it is no "go". Keep to what you both agreed. A fact, date, promise or permission nobody gave stays open.
 
-Use a question tool only if no answer needs typing. When nobody can answer, take your recommendations, show the prompt and stop.
+When nobody can answer, take your recommendations, show the prompt and stop.
 
 ## 3. Write the prompt
 

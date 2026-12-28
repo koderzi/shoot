@@ -8,13 +8,13 @@ It is a sharpshooter, but for prompts. A sharpshooter does not win by firing mor
 
 Most prompts are fired from the hip: a few quick words, a decent result, then round after round of "no, not like that". Shoot takes aim first:
 
-1. **Find the target.** It reads what your task touches, looks for faults in it, and asks you two kinds of short questions: does each part of your request need to exist, or can it be smaller, and what is still open? It goes on in rounds until nothing important is left to guess; say "enough" to stop earlier. A clear task gets one question. Most come with a suggested answer, so "yes" is often enough. If you don't know, say "you decide".
+1. **Find the target.** It reads what your task touches, looks for faults in it, and asks you two kinds of short questions: does each part of your request need to exist, or can it be smaller, and what is still open? In apps with pop-up questions, such as Claude Code, they come one by one, each with choices to click and room to type your own answer; elsewhere they come in the chat. A clear task gets none, a vague one may get ten. Say "enough" to stop earlier. Most come with a suggested answer, so "yes" is often enough. If you don't know, say "you decide".
 2. **Pick the gear.** With your answers in mind, it searches [skills.sh](https://skills.sh) for skills (instruction files for AI tools) that others have published for this kind of work. Anyone can publish there, so it leaves out those rated high or critical risk, reads the best, and shows you in a table which it uses and why. For a small fix often none fits, and it says so. Only mechanical work, such as a rename, skips the search.
 3. **Line it up.** It writes the full prompt, with one clear direction and a quality bar you can check. What you need to decide stands at the end: what you will get, what will be changed, deleted, downloaded and committed (saved in Git), and what Shoot decided for you.
 4. **Wait for your call.** Nothing changes until you say "go". To change the plan, say what is wrong. If you want only the prompt, say "only the prompt".
 5. **Check the hit.** It runs your project's own tests on your machine, not on GitHub, and in a copy of the project with a copy of its data. The last full run is on the finished commit, and it tells you which one passed. For code, it compares old and new results on your real records. Then it reviews the change and fixes what misses.
 
-A mechanical job such as a rename gets one question, and your "yes" is the "go".
+A mechanical job such as a rename gets a short list of what will change instead of the full prompt, and then your "go".
 
 If your project uses Git, the work lands on a new branch: a second version of your project beside the main one. Your folder then shows the new version. The main one stays as it was until you are happy and tell your agent "merge it into my main version". Data that Git does not save, such as a database, changes for real after your "go".
 
@@ -42,7 +42,7 @@ In Claude Code, Shoot's way of working is active in every session, without `/sho
 
 - **Off for this chat:** say "shoot off". "Shoot on" brings it back.
 - **Off for good:** set the environment variable `SHOOT_ALWAYS=0`. `/shoot` still works.
-- **The price:** about 320 words at the start of each session, and once more the whole skill, about 2,600 words, when the first real task comes. Tasks take longer than without it.
+- **The price:** about 330 words at the start of each session, and once more the whole skill, about 2,700 words, when the first real task comes. Tasks take longer than without it.
 - **Similar plugins,** such as ponytail: switch them off, or your agent follows two sets of rules.
 
 In other apps only `/shoot` works by itself. To try the rest there, add this line to your `AGENTS.md`, with the real folder; nobody has tested it yet: `At the start of each session, run "bash <folder of the shoot skill>/always.sh" and work by what it prints.`

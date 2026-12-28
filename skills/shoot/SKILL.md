@@ -6,7 +6,7 @@ license: MIT
 
 # Shoot
 
-Version: 2.1.0
+Version: 2.2.0
 
 Turn the user's rough task into a result an expert would be proud of. Stop twice: for answers, then for "go". Before "go", change nothing, contact nobody, and run code only in a copy that cannot reach real data. Write in the user's language, in short everyday sentences; explain any technical word, even "commit".
 
@@ -18,11 +18,16 @@ Turn the user's rough task into a result an expert would be proud of. Stop twice
 - Do nothing twice: no trial of a change you will make again later, no file shown again, no second check of what is already proved.
 - Let the computer calculate and compare instead of working it out in your head. Print only failures, differences and counts.
 
+**The project's own rules come first** (`CLAUDE.md`, `AGENTS.md`, `CONTRIBUTING.md`) where they differ from this file. Two things hold in every project unless the user says otherwise:
+
+- **Tests run on this machine.** Never start them on GitHub or wait for them there.
+- **Nothing goes live by itself, however small the change.** "Go" and "merge" are no release. Release only when the user says so; one yes is one release.
+
 Answer a plain question directly. If the task is only "update", run `bash "<this folder>/update.sh" now`, say what it prints and stop. `<this folder>` is the folder of this file.
 
 ## 1. Look
 
-Your first step is one command in the user's project folder. It starts with `bash "<this folder>/update.sh"`, which prints nothing unless there is a newer Shoot; then do what it says. After that it shows, all at once: `git status --short`, the last commits, the list of files, the README, every file the task touches and an overview of its data. Read more only if the task needs it, all in one step. Never print a key or password.
+Your first step is one command in the user's project folder. It starts with `bash "<this folder>/update.sh"`, which prints nothing unless there is a newer Shoot; then do what it says. After that it shows, all at once: `git status --short`, the last commits, the list of files, the project's rules, the README, what starts by itself on a push or merge (`.github/workflows`, other CI, a host such as Vercel), every file the task touches and an overview of its data. Read more only if the task needs it, all in one step. Never print a key or password.
 
 **Find the smallest answer that does the whole job.** Recommend cutting what the need does not justify. Take the first that fully works: reuse what the project has, a built-in feature, an installed package, the least new code. Fix a cause once, in the code its callers share. Add no wrapper, option or "for later" code. Comment a shortcut's limit. Keep safety, input checks, data protection, accessibility and everything the user asked for. Lean limits scope and code, never quality.
 
@@ -75,8 +80,9 @@ Then write the prompt. Run another command first only for what an answer newly r
 
 Below it stand:
 
+- **what goes live by itself**, only if a push or merge releases: which file or host does it, and an offer to make it start by hand (on GitHub: `workflow_dispatch` as the only trigger). Do not push or merge before the user has chosen.
 - **the skills**, as a table with the lead first: skill, its job here, why this one, source and installs. Under it, in one line and only if true: which skill would have fitted but was left out for its high or critical risk, or that none fitted and what you used instead.
-- the bloated tests to delete, if the task touches code. Go through the whole test folder. Bloated is a test that cannot fail, checks only a mock, a constant or the source text, copies its expected value from the code, repeats another test or guards deleted code. One line each: its name, why, and which test still catches the same bug. Keep every other one, and any that already fails, guards security or is not saved in Git.
+- the bloated tests to delete, if the task touches code. Go through the whole test folder. Bloated is a test that cannot fail, checks only a mock, a constant or the source text, copies its expected value from the code, repeats another test or guards deleted code. One line each: its name, why, and which test still catches the same bug: break the code in a copy and see it fail. Keep every other one, and any that already fails, guards security or is not saved in Git. Never bloated: saved results (golden files, snapshots), a test that holds documents, versions or a project rule to the code, a run of the whole app with a stand-in for a service.
 
 **The summary comes last**, under a heading, in at most 80 words, for a small fix 50: what the user gets, and which skills shape it; what will be changed, deleted, downloaded and committed; what you decided or still need; and any serious fault you leave, with its fix, data loss first. Its last line asks for "go". Whoever reads only this must know enough to decide.
 
@@ -91,13 +97,15 @@ Every kind of result is made in the same safe way:
 1. Copy each file or data that Git has not saved and that you will change or delete to `~/shoot-backups`. Report its full path.
 2. Open a new branch, never main. You stay on it; the user merges.
 3. Run tests and trials only in a copy of the project in the temporary folder, with a copy of its data and made-up keys, and with every address of a real database, mail or other server switched off. In the real folder you only write.
-4. Code: first the new test, ideally a row in an existing one, which must fail; then the change; then every check the project names. Compare old and new results on every real record and each limit. Never calculate money in floats. A bad record is named in a warning and never stops the rest.
+4. Code: first the new test, ideally a row in an existing one, which must fail; then the change, with only the checks it touches. Compare old and new results on every real record and each limit. Never calculate money in floats. A bad record is named in a warning and never stops the rest.
 5. A page or a text you make in one go. Then look at it as a picture, as its reader meets it: on a phone and a wide screen, or as the printed page, also with something missing or wrong. Name the three things that cost the most and repair them in one edit.
 6. Commit only what you changed, and nothing of the user's unfinished work, not even in the same file. Bloated tests go first, in their own commit.
 7. Check that real data is unchanged, show the result, and delete the working copies.
 
 Stop only programs you started, by their process id, never by name or port.
 
-**Review** the result once against the fault list in step 1. Fix what this run caused, cut what is not needed, and work until the quality bar passes. If that needs a change, make it on the same branch, run the checks again and commit. A second agent costs minutes: use one only if the user asks.
+**Review** the result once against the fault list in step 1. Fix what this run caused, cut what is not needed, and work until the quality bar passes. Commit that on the same branch. A second agent costs minutes: use one only if the user asks.
+
+**Then run every check the project names, once**, on a copy of the last commit, in full even if slow. A later change needs a new run. The report and any pull request say which command passed, on which commit, and what was skipped.
 
 **Report** in at most 130 words, for a small fix 90, for a rename 40. First, briefly: what was tested, what was not, what falls short, and older faults in one line each. Then, last: the result, with what each skill gave it, what was deleted, what you decided after "go", and what the user must do now to use it.

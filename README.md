@@ -12,7 +12,7 @@ Most prompts are fired from the hip: a few quick words, a decent result, then ro
 2. **Pick the gear.** With your answers in mind, it searches [skills.sh](https://skills.sh) for skills (instruction files for AI tools) that others have published for this kind of work. Anyone can publish there, so it leaves out those rated high or critical risk, reads the best, and shows you in a table which it uses and why. For a small fix often none fits, and it says so. Only mechanical work, such as a rename, skips the search.
 3. **Line it up.** It writes the full prompt, with one clear direction and a quality bar you can check. What you need to decide stands at the end: what you will get, what will be changed, deleted, downloaded and committed (saved in Git), and what Shoot decided for you.
 4. **Wait for your call.** Nothing changes until you say "go". To change the plan, say what is wrong. If you want only the prompt, say "only the prompt".
-5. **Check the hit.** It runs your project's own tests on your machine, not on GitHub, and in a copy of the project with a copy of its data. For code, it compares old and new results on your real records. Then it reviews the change and fixes what misses.
+5. **Check the hit.** It runs your project's own tests on your machine, not on GitHub, and in a copy of the project with a copy of its data. The last full run is on the finished commit, and it tells you which one passed. For code, it compares old and new results on your real records. Then it reviews the change and fixes what misses.
 
 A mechanical job such as a rename gets one question, and your "yes" is the "go".
 
@@ -20,9 +20,17 @@ If your project uses Git, the work lands on a new branch: a second version of yo
 
 Before Shoot changes or deletes files that Git has not saved, it copies them to `shoot-backups` in your home folder and tells you where. These copies can hold customer data, so delete them when you no longer need them. While it works, do not edit files in the same folder. An AI does not always follow its rules, so keep a backup of your own too.
 
+### Nothing goes live by itself
+
+"Go" and "merge" never mean "release". Shoot puts a change on your server or website only when you tell it to, once for each time you say so, however small the change is.
+
+Some projects release every push or merge by themselves. When Shoot finds that, it tells you before it pushes or merges, and offers to change it so that a release starts by hand. It cannot always see this: a host such as Vercel can be set up outside your files.
+
+If your project has rules of its own (`CLAUDE.md`, `AGENTS.md` or `CONTRIBUTING.md`), they come before Shoot's.
+
 ### It also cleans up your tests
 
-Tests are small programs that check your code. Whenever a task changes code, Shoot goes through the test files it finds, looks for tests that catch nothing, such as a copy of another test, and shows you their names before you say "go". If it is not sure about one, or Git has not saved it, that test stays. So in a project without Git, none are removed. In a very large project it may stop early, and tells you where.
+Tests are small programs that check your code. Whenever a task changes code, Shoot goes through the test files it finds, looks for tests that catch nothing, such as a copy of another test, and shows you their names before you say "go". Saved results, tests that keep documents and code in step, and runs of the whole app stay. If it is not sure about one, or Git has not saved it, that test stays. So in a project without Git, none are removed. In a very large project it may stop early, and tells you where.
 
 They are removed in a commit of their own, so your agent can bring them back without losing the rest. To keep them all, say "go, keep the tests".
 

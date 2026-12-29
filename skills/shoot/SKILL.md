@@ -25,16 +25,18 @@ Turn the user's rough task into a result an expert would be proud of. Stop for a
 
 Answer a plain question directly. If the task is only "update", run `bash "<this folder>/update.sh" now`, say what it prints and stop. If the task is only "on", "on all", "off" or "off all", run `bash "<this folder>/always.sh" <those words>`, do what it says and stop. `<this folder>` is the folder of this file.
 
-Four steps, in this order:
+**Four conventions hold in every task, from the first message to the report.** They are not steps to finish and leave behind: come back to each as soon as the work calls for it.
 
-1. **Align:** ask until you and the user mean the same thing.
-2. **Review and audit:** find out how far the task reaches and what is true today.
-3. **Skills:** find the right ones, for they hold the expertise this file leaves out on purpose, digest them into one for this task, and plan with it.
-4. **Test:** do the work and prove that it is right and breaks nothing, without bloated tests.
+- **Alignment:** you and the user mean the same thing, and you ask again whenever that is in doubt.
+- **Review and audit:** you know how far the task reaches and what is true from the moment it is given, and you look again when something changes.
+- **Skills:** the right ones guide the work, for they hold the expertise this file leaves out on purpose. If the work turns out to need another, find it.
+- **Test:** everything you claim is proved, nothing else breaks, and no bloated test stays or is added.
 
-## 1. Align
+The work itself runs like this: look, ask, audit, find the skills, show the plan, wait for "go", do it, prove it, report.
 
-Your first step is one command in the user's project folder. It starts with `bash "<this folder>/update.sh"`, which prints nothing unless there is a newer Shoot; then do what it says. After that it shows, all at once: `git status --short`, the last commits, the list of files, the project's rules, the README, what starts by itself on a push or merge (`.github/workflows`, other CI, a host such as Vercel), every file the task touches and an overview of its data. Read more only if the task needs it, all in one step. Never print a key or password.
+## Alignment
+
+Begin with one command in the user's project folder. It starts with `bash "<this folder>/update.sh"`, which prints nothing unless there is a newer Shoot; then do what it says. After that it shows, all at once: `git status --short`, the last commits, the list of files, the project's rules, the README, what starts by itself on a push or merge (`.github/workflows`, other CI, a host such as Vercel), every file the task touches and an overview of its data. Read more only if the task needs it, all in one step. Never print a key or password.
 
 Say in one or two sentences what you understood, then ask, at most 40 words a question. The task sets the number: one when it seems clear, ten or more when much is open, none only when it is mechanical, such as a rename. Never add one to fill up, never drop one to stay short.
 
@@ -51,14 +53,14 @@ How to ask:
 
 - How to do it is your job: ask only for what is the user's to know or decide.
 - Put your recommended answer and reason in each question, so "yes" is a full reply. Recommend a way to their whole goal, with its risks; offer less only in numbers: from what to what. For a fact, just ask.
-- Only a mechanical task, such as a rename, gets no question: skip step 3, the new test and the comparison of old and new: list files, commits and bloated tests, and wait for "go". In every other task no answer is the "go", not even "you can start now": the user has not seen the plan yet.
-- If they say "you decide" or leave a question out, take your recommendation. If they say "enough", take it for all that is open and go to step 2; it is no "go". Keep to what you both agreed. "You decide" covers how to do it, never what is true: a fact, price, date, promise or permission nobody gave stays open. Leave it out of the result and name it in the summary as open. Never put a likely answer in its place, not even as something "you decided".
+- Only a mechanical task, such as a rename, gets no question: skip the skills, the new test and the comparison of old and new: list files, commits and bloated tests, and wait for "go". In every other task no answer is the "go", not even "you can start now": the user has not seen the plan yet.
+- If they say "you decide" or leave a question out, take your recommendation. If they say "enough", take it for all that is open and go on to the audit; it is no "go". Keep to what you both agreed. "You decide" covers how to do it, never what is true: a fact, price, date, promise or permission nobody gave stays open. Leave it out of the result and name it in the summary as open. Never put a likely answer in its place, not even as something "you decided".
 
 **Realign whenever it no longer fits.** Alignment does not end with the first answers. Ask again, one question at a time, as soon as the audit, a skill, a test or a new message from the user changes the goal or the extent, contradicts what you agreed, or opens a decision that is theirs. Say what you found, what it changes and what you recommend. Never settle such a thing silently.
 
 When nobody can answer, take your recommendations, show the prompt and stop.
 
-## 2. Review and audit
+## Review and audit
 
 Now, before any plan, find out how far the task reaches: everything it touches, who calls or reads it, and what your change could break. Do it on what is there today, in one or two commands.
 
@@ -79,9 +81,9 @@ A rule the project or the user states is a given: build exactly that, also in th
 
 **Follow each trouble the user tells of to its end.** Fixing the first cause you find is not enough: look for every way the program still lets it happen. Try each in a copy. Close those the task touches with the least code; if that would need new machinery for a case the user did not tell of, only name it. Name the rest too, in the plan and the report.
 
-What you find that is the user's to decide goes back to them (step 1, realign). The rest goes into the plan.
+What you find that is the user's to decide goes back to them (realign). The rest goes into the plan.
 
-## 3. Skills
+## Skills
 
 The right skill decides how good the result gets. With the answers and the audit in mind, **find skills that others wrote**. Only mechanical work, such as a rename, does without.
 
@@ -91,9 +93,9 @@ The right skill decides how good the result gets. With the answers and the audit
 
 If a command cannot run or gets no answer, open the same addresses with your web tools; the full text of a skill is at `https://skills.sh/api/download/<owner>/<repo>/<name>`. Only if that fails too, go on without and say so.
 
-**Choose by what they say, not by name or installs:** a clear method, concrete rules and checks for exactly this kind of work beat general advice. Take one if it covers the task, else the two to four that together do, each for something the others leave open. Skills installed here count too. The user's goal and the project outrank them all. A small fix rarely needs one. If none fits, use official documentation or outstanding real examples, and say so.
+**Choose by what they say, not by name or installs:** a clear method, concrete rules and checks for exactly this kind of work beat general advice. Take one if it covers the task: that is the normal case. Add a second, third or fourth only for something the task needs and the others leave open. Skills installed here count too. The user's goal and the project outrank them all. A small fix rarely needs one. If none fits, use official documentation or outstanding real examples, and say so.
 
-**One skill: work by it. Several: digest them into one new skill for this task**, and work by that alone. Write it to `task-skill/SKILL.md` in the temporary folder, in at most 600 words:
+**One skill: work by it directly, with no digest. Several: a digest is optional.** If each covers its own part, work by them as they are. If they overlap, disagree or are too much to keep in view together, digest them into one new skill for this task and work by that alone. Write it to `task-skill/SKILL.md` in the temporary folder, in at most 600 words:
 
 - **Method:** the steps in the order you will take them, each in the best form any of the skills has.
 - **Rules**, with this task's real names and numbers, each with the skill it comes from. Say a thing once. Leave out what does not apply here and what any good worker does anyway.
@@ -101,7 +103,9 @@ If a command cannot run or gets no answer, open the same addresses with your web
 - **Gaps:** what the task needs and none of them covers. Fill it from official documentation or outstanding real examples, and name the source.
 - **Checks:** how to see that the result is excellent, not just acceptable.
 
-It is a digest, not a collection: whoever reads only this must be able to do the work well. Like its sources, it never asks for secrets or for anything outside the task. Read it, or the single skill, again right before you make the result, and hold the result against it afterwards. It is a working copy: install or commit it only if the user asks to keep it.
+It is a digest, not a collection: whoever reads only this must be able to do the work well. Like its sources, it never asks for secrets or for anything outside the task. It is a working copy: install or commit it only if the user asks to keep it.
+
+Right before you make the result, read what you work by again, the skills or their digest, and hold the result against it afterwards.
 
 Now write the prompt. Run another command first only for what an answer newly raised. Use the task's real names, numbers and words, for a small fix in five lines of one sentence each, else in at most 250 words, plus at most 200 for the expert rules:
 
@@ -109,22 +113,22 @@ Now write the prompt. Run another command first only for what an answer newly ra
 - **Direction:** the one idea everything else serves. Write down the answer most people would give, then find a stronger one in what only this subject and its user have.
 - **Now:** the files that matter, how they behave, the faults to fix
 - **Limits:** what stays untouched, what was cut, and what the user does not want, or anything like it. Calculate every figure from the user's data; what has no source stays out.
-- **Expert rules:** the method and the rules that decide the result, from the task skill or the single skill, each with the skill it comes from
+- **Expert rules:** the method and the rules that decide the result, from the skills or their digest, each with the skill it comes from
 - **Quality bar:** 4 to 6 points that separate excellent from acceptable, taken from its checks, each checked by seeing or running the result in its hardest case
 
 Below it stand:
 
 - **what goes live by itself**, only if a push or merge releases: which file or host does it, and an offer to make it start by hand (on GitHub: `workflow_dispatch` as the only trigger). Do not push or merge before the user has chosen.
-- **the skills**, as a table: skill, what the task takes from it, why this one, source and installs. Under it, if they were digested, where they disagreed and what you chose, in one line. Then, in one line and only if true: which skill would have fitted but was left out for its high or critical risk, or that none fitted and what you used instead.
+- **the skills**, as a table: skill, what the task takes from it, why this one, source and installs. Under it, if there are several, whether you digested them, and where they disagreed and what you chose, in one line. Then, in one line and only if true: which skill would have fitted but was left out for its high or critical risk, or that none fitted and what you used instead.
 - the bloated tests to delete, if the task touches code. Go through the whole test folder. Bloated is a test that cannot fail, checks only a mock, a constant or the source text, copies its expected value from the code, repeats another test or guards deleted code. One line each: its name, why, and which test still catches the same bug: break the code in a copy and see it fail. Keep every other one, and any that already fails, guards security or is not saved in Git. Never bloated: saved results (golden files, snapshots), a test that holds documents, versions or a project rule to the code, a run of the whole app with a stand-in for a service.
 
 **The summary comes last**, under a heading, in at most 80 words, for a small fix 50: what the user gets, and which skills shape it; what will be changed, deleted, downloaded and committed; what you decided or still need; and any serious fault you leave, with its fix, data loss first. Its last line asks for "go". Whoever reads only this must know enough to decide.
 
 "Go" covers what is listed and tests on this machine. List pushing, publishing, sending, changing or deleting existing data. A correction with approval is a "go"; otherwise show only what changed, again with the summary last. Install nothing that is not listed: if the work needs more, do the rest and ask at the end.
 
-If the user wants only the prompt, make it complete without this chat or step 4. Then the summary says how to use it, and you stop.
+If the user wants only the prompt, make it complete without this chat or this file. Then the summary says how to use it, and you stop.
 
-## 4. Test
+## Test
 
 Do the work, and prove it as you go. A task is complete only when a test or a check has shown that the result is right and nothing else broke.
 
@@ -136,11 +140,11 @@ Every kind of result is made in the same safe way:
 4. Code: first the new test, ideally a row in an existing one, which must fail; then the change, with only the checks it touches. Compare old and new results on every real record and each limit.
 5. Anything people see or read you make in one go. Then look at it as they will meet it, also with something missing or wrong. Name the three things that cost the most and repair them in one edit.
 6. Commit only what you changed, and nothing of the user's unfinished work, not even in the same file. Bloated tests go first, in their own commit.
-7. Check that real data is unchanged, show the result, and delete the working copies.
+7. Check that real data is unchanged, show the result, and delete the working copies: only what you made yourself, each by its full path, never by a pattern such as `tmp.*`, which also catches the files of others.
 
 Stop only programs you started, by their process id, never by name or port.
 
-**Review** the result once against the fault list in step 2, and rule by rule against the task skill or the single skill. Fix what this run caused or what falls short of the skill, cut what is not needed, and work until the quality bar passes. Commit that on the same branch. A second agent costs minutes: use one only if the user asks.
+**Review** the result once against the fault list of the audit, and rule by rule against the skills or their digest. Fix what this run caused or what falls short of the skill, cut what is not needed, and work until the quality bar passes. Commit that on the same branch. A second agent costs minutes: use one only if the user asks.
 
 **Then run every check the project names, once**, on a copy of the last commit, in full even if slow. A later change needs a new run. The report and any pull request say which command passed, on which commit, and what was skipped.
 

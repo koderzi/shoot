@@ -5,7 +5,7 @@
   "plugins": [
     {
       "name": "shoot",
-      "description": "Asks what matters, finds the best skills for the job, turns a rough task into an expert-level prompt, then does the work and tests it on your machine when you say go.",
+      "description": "Asks what matters, finds the best skills for the job, turns a rough task into an expert-level prompt, then does the work and tests it on your machine when you say go. Can also stay on in every session: off until you type \"/shoot on\" or \"/shoot on all\".",
       "source": "./"
     }
   ]

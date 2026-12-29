@@ -8,7 +8,7 @@ Your agent can already do a bit of everything. What a short request seldom gives
 
 Shoot does that for you. For each task it looks for the skill that fits, and builds the prompt on it.
 
-**So Shoot itself holds no prompt for any particular kind of task.** It has no rules of its own for how a web page should look, how a letter should persuade or how a script should be written. It only knows how to work: ask what matters, find the right skill, plan, wait for your "go", work safely and check the result. The expertise comes fresh from the skill it finds, so Shoot is not limited to the tasks we thought of, and it gets better as the published skills do.
+**So Shoot itself holds no prompt for any particular kind of task.** It has no rules of its own for how a web page should look, how a letter should persuade or how a script should be written. It only knows how to work, in four steps: align with you, review and audit what is there, find the right skills, and test the result. The expertise comes fresh from the skill it finds, so Shoot is not limited to the tasks we thought of, and it gets better as the published skills do.
 
 ## Why "Shoot"
 
@@ -16,11 +16,10 @@ It is a sharpshooter, but for prompts. A sharpshooter does not win by firing mor
 
 Most prompts are fired from the hip: a few quick words, a decent result, then round after round of "no, not like that". Shoot takes aim first:
 
-1. **Find the target.** It reads what your task touches, looks for faults in it, and asks you two kinds of short questions: does each part of your request need to exist, or can it be smaller, and what is still open? What only you know, such as what goes wrong today, it asks first in one chat message, so you can answer in your own words. The choices still open come after that: in apps with pop-up questions, such as Claude Code, one by one, each with choices to click and room to type your own answer; elsewhere in the chat. A clear task gets one, a vague one may get ten, and only mechanical work, such as a rename, gets none. Say "enough" to stop earlier. Most come with a suggested answer, so "yes" is often enough. If you don't know, say "you decide".
-2. **Pick the gear.** With your answers in mind, it searches [skills.sh](https://skills.sh) for skills (instruction files for AI tools) that others have published for this kind of work. Anyone can publish there, so it leaves out those rated high or critical risk, reads the best, and shows you in a table which it uses and why. For a small fix often none fits, and it says so. Only mechanical work, such as a rename, skips the search.
-3. **Line it up.** It writes the full prompt, with one clear direction and a quality bar you can check. What you need to decide stands at the end: what you will get, what will be changed, deleted, downloaded and committed (saved in Git), and what Shoot decided for you.
-4. **Wait for your call.** Nothing changes until you say "go". To change the plan, say what is wrong. If you want only the prompt, say "only the prompt".
-5. **Check the hit.** It runs your project's own tests on your machine, not on GitHub, and in a copy of the project with a copy of its data. The last full run is on the finished commit, and it tells you which one passed. For code, it compares old and new results on your real records. Then it reviews the change and fixes what misses.
+1. **Align: find the target.** It reads what your task touches and asks until you both mean the same thing. There are two kinds of questions: does each part of your request need to exist, or can it be smaller, and what is still open? What only you know, such as what goes wrong today, it asks first in one chat message, so you can answer in your own words. The choices still open come after that: in apps with pop-up questions, such as Claude Code, one by one, each with choices to click and room to type your own answer; elsewhere in the chat. A clear task gets one, a vague one may get ten, and only mechanical work, such as a rename, gets none. Say "enough" to stop earlier. Most come with a suggested answer, so "yes" is often enough. If you don't know, say "you decide". Later, when something it finds or something you say no longer fits what you agreed, it asks again.
+2. **Review and audit: study the ground.** To do the task well, it must know how far the task reaches. So it checks what is there today: all the task touches, what depends on it, and what is already wrong, worst first.
+3. **Skills: pick the gear.** It searches [skills.sh](https://skills.sh) for skills (instruction files for AI tools) that others have published for this kind of work. Anyone can publish there, so it leaves out those rated high or critical risk. It reads the most promising ones, compares them, works by the best, and shows you in a table which it uses and why. For a small fix often none fits, and it says so. With them it writes the full prompt, with one clear direction and a quality bar you can check. What you need to decide stands at the end: what you will get, what will be changed, deleted, downloaded and committed (saved in Git), and what Shoot decided for you. **Nothing changes until you say "go".** To change the plan, say what is wrong. If you want only the prompt, say "only the prompt".
+4. **Test: check the hit.** A task is complete only when a test has shown that the result is right and nothing else broke. It runs your project's own tests on your machine, not on GitHub, and in a copy of the project with a copy of its data. For code, it compares old and new results on your real records. It reviews the result against the skill it worked by and fixes what misses. The last full run is on the finished commit, and it tells you which one passed. Tests that catch nothing are waste, so it cleans those up too.
 
 A mechanical job such as a rename gets a short list of what will change instead of the full prompt, and then your "go".
 
@@ -55,14 +54,14 @@ Shoot can also work without `/shoot`. This is off until you switch it on:
 
 `/shoot` with a task works in each of these.
 
-While it is on, for each task that makes or changes something, your agent looks for the smallest answer, looks for faults in what the task touches, asks whether each part is needed and what it cannot find out, searches for a fitting skill, tests on your machine and reviews its own change. A plain question gets a plain answer.
+While it is on, each task that makes or changes something gets the same four steps. Your agent keeps aligning with you: it asks at the start of each new task, and again whenever something it finds, or something you say, no longer fits what you agreed. A plain question gets a plain answer.
 
 `/shoot` adds the rest: the full written prompt, the plan, and waiting for your "go". Without `/shoot`, your request and your answers are the "go". Your agent still asks before it deletes a test or your data, and before it pushes, publishes or sends anything. If nobody can answer, as in a scheduled job, it takes its own recommendations, does the work and lists them, but leaves those things undone.
 
 - **What it does unasked:** in a project with Git, each task that changes something lands on a new branch and is committed there. Shoot also looks for its own updates, at most once an hour.
 - **Where it is saved:** in the small file `.shoot-always` in your home folder, so an update does not reset it. The environment variable `SHOOT_ALWAYS=1` or `0` counts before "on all".
 - **Claude on the web:** each session there starts on a fresh machine, so "on all" needs a variable in your cloud environment instead. Your agent proposes it and you approve it once; "off all" removes it the same way. Or add `SHOOT_ALWAYS=1` yourself under "Environment variables". This has not been tested in a real web session yet.
-- **The price:** about 300 words at the start of each session, and once more the whole skill, about 2,700 words, when the first real task comes. Tasks take longer than without it.
+- **The price:** about 350 words at the start of each session, and once more the whole skill, about 3,100 words, when the first real task comes. Tasks take longer than without it.
 - **Similar plugins,** such as ponytail: switch them off, or your agent follows two sets of rules.
 
 **Codex** can load the same start script, but only after you trust it: type `/hooks`. Nobody has tested always-on there yet, and "on" may end when a long chat is shortened; "on all" does not.
@@ -209,7 +208,7 @@ Those sites, and the AI app you run Shoot in, have their own privacy policies.
 
 To release: change the skill, raise `Version:` in `SKILL.md` and `version` in `.claude-plugin/plugin.json` to the same number, run `claude plugin validate .`, and push to `master`. Everyone who calls Shoot gets it within the hour, so test before you push. Without the higher number nobody gets it.
 
-The lean rule, the fault list and the review started from ponytail (its ultra level, audit and review), and the skill search from find-skills. All are now this skill's own text, so bring over useful upstream changes by hand. Last reviewed:
+The four steps are the frame: align, review and audit, skills, test. Alignment uses ponytail's ultra level (question whether each part is needed) and Matt Pocock's [grilling](https://www.skills.sh/mattpocock/skills/grilling) (ask along the tree of decisions until nothing is open). The lean rule, the fault list and the review started from ponytail (its ultra level, audit and review), and the skill search from find-skills. All are now this skill's own text, so bring over useful upstream changes by hand. Last reviewed:
 
 | Source | Commit | Changes since |
 |---|---|---|
@@ -218,7 +217,7 @@ The lean rule, the fault list and the review started from ponytail (its ultra le
 
 After a review, update the commit and links in this table.
 
-The questions, the test clean-up and the wording also draw on [grilling](https://www.skills.sh/mattpocock/skills/grilling), [test-audit](https://www.skills.sh/t0msilver/skills/test-audit), [test-diet](https://www.skills.sh/legout/skills/test-diet), [prune-tests](https://www.skills.sh/caldoai/skills/prune-tests) and [writing-for-agents](https://www.skills.sh/mattpocock/skills/writing-for-agents).
+The test clean-up and the wording also draw on [test-audit](https://www.skills.sh/t0msilver/skills/test-audit), [test-diet](https://www.skills.sh/legout/skills/test-diet), [prune-tests](https://www.skills.sh/caldoai/skills/prune-tests) and [writing-for-agents](https://www.skills.sh/mattpocock/skills/writing-for-agents).
 
 ## License
 

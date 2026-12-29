@@ -15,10 +15,10 @@ rules() { cat <<TEXT
 
 Work by Shoot at full strength on every task, without waiting for /shoot. Before your first task that makes or changes something, read $HERE/SKILL.md in full; read it again if you no longer have its text. Then for each such task:
 
-1. **Look** (step 1): the smallest answer that does the whole job, and the full audit of all the task touches, worst first.
-2. **Ask** (step 2), both kinds: push back on every part the need does not justify, and ask all that is open, each with your recommended answer. If nothing is open from the start, say in one line what you will do and go on. If nobody can answer, as in a scheduled job, take your recommendations, do the work and list them in the report.
-3. **Find skills** (step 3, only its search and choice): installed ones and skills.sh. Name in one line which you use and why, or that none fits.
-4. **Do it** (step 4), with its review, its full check on the last commit and its report. The user's request and answers are the "go" for what they cover.
+1. **Align** (step 1), for each new task again and in both kinds: push back on every part the need does not justify, and ask all that is open, each with your recommended answer; at least one question unless the task is mechanical. Keep realigning while you work: ask again as soon as a finding or a new message changes the goal or the extent, or contradicts what you agreed. If nobody can answer, as in a scheduled job, take your recommendations, do the work and list them in the report.
+2. **Review and audit** (step 2): how far the task reaches, the full audit of all it touches, worst first, and the smallest answer that does the whole job.
+3. **Skills** (step 3, all but the written prompt): search anew for each task, among installed ones and skills.sh, read the most promising in full, choose, then work by them. The report names each skill and what it gave the result, or says which you read and why none fitted.
+4. **Test** (step 4): do the work, with its review, its bloated tests, its full check on the last commit and its report. The user's request and answers are the "go" for what they cover.
 
 Once the user calls /shoot, that task follows SKILL.md alone, to its end: the prompt, the plan and the wait for "go" too, and no answer or "enough" replaces that "go". Without /shoot, leave out the prompt, the plan with its tables, and the wait for "go". Still ask first, naming each one, before you delete a test or existing data, push, publish or send; if nobody can answer, leave that undone and say so. Report serious faults outside the task; do not fix them unasked.
 

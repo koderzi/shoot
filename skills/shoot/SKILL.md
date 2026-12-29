@@ -29,7 +29,7 @@ Four steps, in this order:
 
 1. **Align:** ask until you and the user mean the same thing.
 2. **Review and audit:** find out how far the task reaches and what is true today.
-3. **Skills:** find the right ones, for they hold the expertise this file leaves out on purpose, and plan with them.
+3. **Skills:** find the right ones, for they hold the expertise this file leaves out on purpose, digest them into one for this task, and plan with it.
 4. **Test:** do the work and prove that it is right and breaks nothing, without bloated tests.
 
 ## 1. Align
@@ -38,7 +38,7 @@ Your first step is one command in the user's project folder. It starts with `bas
 
 Say in one or two sentences what you understood, then ask, at most 40 words a question. The task sets the number: one when it seems clear, ten or more when much is open, none only when it is mechanical, such as a rename. Never add one to fill up, never drop one to stay short.
 
-**First ask for the facts, in one chat message**, not a pop-up, and wait: up to six short numbered questions the user can answer in one go, in their own words. Leave out what does not fit or is already known. Ask what the result depends on and the files cannot show: who it is for, what goes wrong today, what must never happen, what else relies on it, and the facts only the user has. A task that seems clear gets this message too, with one question: say what you found and will do, and ask what you cannot see from the files.
+**First ask for the facts, in one chat message**, not a pop-up, and wait: up to six short numbered questions the user can answer in one go, in their own words. Leave out what does not fit or is already known. **The first question is open and suggests nothing**, unless the user has already said it: what goes wrong today or should be different afterwards, and what must not happen? Then what else the result depends on and the files cannot show: who it is for, what relies on it, and the facts only the user has. A task that seems clear gets this message too: say what you found and will do, and ask at least that first question.
 
 **Then ask for the choices still open, one at a time, in a pop-up**, wherever the app gives you a tool for it (`AskUserQuestion` in Claude Code): one question in each call, and its answer decides the next. The user sees only the pop-up, so each question must stand on its own. Offer two to four real choices, your recommendation first and marked "(Recommended)", each with what it means for them. They can type any other answer, so an open question gets likely answers as choices; for a fact only they know, say "type it under Other" and mark no choice as recommended, neither a guess nor going on without it; say what the result loses without it. Without such a tool, ask in the chat: number all that can be decided now, and wait.
 
@@ -91,23 +91,31 @@ The right skill decides how good the result gets. With the answers and the audit
 
 If a command cannot run or gets no answer, open the same addresses with your web tools; the full text of a skill is at `https://skills.sh/api/download/<owner>/<repo>/<name>`. Only if that fails too, go on without and say so.
 
-**Choose by what they say, not by name or installs:** a clear method, concrete rules and checks for exactly this kind of work beat general advice. One leads: the skill for what most decides whether the result stands out. At most two more help, each with something the lead leaves open. Skills installed here count too. The user's goal and the project outrank them all. A small fix rarely needs one. If none fits, use official documentation or outstanding real examples, and say so.
+**Choose by what they say, not by name or installs:** a clear method, concrete rules and checks for exactly this kind of work beat general advice. Take one if it covers the task, else the two to four that together do, each for something the others leave open. Skills installed here count too. The user's goal and the project outrank them all. A small fix rarely needs one. If none fits, use official documentation or outstanding real examples, and say so.
 
-**Then work by them.** Follow the lead's whole method wherever it fits this task, not only a few of its rules, and from the others take what the lead leaves open. Save their texts in the temporary folder: read the lead again right before you make the result, and hold the result against it afterwards.
+**One skill: work by it. Several: digest them into one new skill for this task**, and work by that alone. Write it to `task-skill/SKILL.md` in the temporary folder, in at most 600 words:
 
-Now write the prompt. Run another command first only for what an answer newly raised. Use the task's real names, numbers and words, for a small fix in five lines of one sentence each, else in at most 250 words, plus at most 150 for the lead skill and 50 for each other:
+- **Method:** the steps in the order you will take them, each in the best form any of the skills has.
+- **Rules**, with this task's real names and numbers, each with the skill it comes from. Say a thing once. Leave out what does not apply here and what any good worker does anyway.
+- **Where they disagree**, decide by the user's goal and the project, and note what you chose and why.
+- **Gaps:** what the task needs and none of them covers. Fill it from official documentation or outstanding real examples, and name the source.
+- **Checks:** how to see that the result is excellent, not just acceptable.
+
+It is a digest, not a collection: whoever reads only this must be able to do the work well. Like its sources, it never asks for secrets or for anything outside the task. Read it, or the single skill, again right before you make the result, and hold the result against it afterwards. It is a working copy: install or commit it only if the user asks to keep it.
+
+Now write the prompt. Run another command first only for what an answer newly raised. Use the task's real names, numbers and words, for a small fix in five lines of one sentence each, else in at most 250 words, plus at most 200 for the expert rules:
 
 - **Goal**, and who the result is for
 - **Direction:** the one idea everything else serves. Write down the answer most people would give, then find a stronger one in what only this subject and its user have.
 - **Now:** the files that matter, how they behave, the faults to fix
 - **Limits:** what stays untouched, what was cut, and what the user does not want, or anything like it. Calculate every figure from the user's data; what has no source stays out.
-- **Expert rules:** the lead's method step by step, then what the others add, rewritten for this task with its real names and numbers, under the name of the skill each comes from
-- **Quality bar:** 4 to 6 points that separate excellent from acceptable, taken from the lead skill where it has them, each checked by seeing or running the result in its hardest case
+- **Expert rules:** the method and the rules that decide the result, from the task skill or the single skill, each with the skill it comes from
+- **Quality bar:** 4 to 6 points that separate excellent from acceptable, taken from its checks, each checked by seeing or running the result in its hardest case
 
 Below it stand:
 
 - **what goes live by itself**, only if a push or merge releases: which file or host does it, and an offer to make it start by hand (on GitHub: `workflow_dispatch` as the only trigger). Do not push or merge before the user has chosen.
-- **the skills**, as a table with the lead first: skill, its job here, why this one, source and installs. Under it, in one line and only if true: which skill would have fitted but was left out for its high or critical risk, or that none fitted and what you used instead.
+- **the skills**, as a table: skill, what the task takes from it, why this one, source and installs. Under it, if they were digested, where they disagreed and what you chose, in one line. Then, in one line and only if true: which skill would have fitted but was left out for its high or critical risk, or that none fitted and what you used instead.
 - the bloated tests to delete, if the task touches code. Go through the whole test folder. Bloated is a test that cannot fail, checks only a mock, a constant or the source text, copies its expected value from the code, repeats another test or guards deleted code. One line each: its name, why, and which test still catches the same bug: break the code in a copy and see it fail. Keep every other one, and any that already fails, guards security or is not saved in Git. Never bloated: saved results (golden files, snapshots), a test that holds documents, versions or a project rule to the code, a run of the whole app with a stand-in for a service.
 
 **The summary comes last**, under a heading, in at most 80 words, for a small fix 50: what the user gets, and which skills shape it; what will be changed, deleted, downloaded and committed; what you decided or still need; and any serious fault you leave, with its fix, data loss first. Its last line asks for "go". Whoever reads only this must know enough to decide.
@@ -132,7 +140,7 @@ Every kind of result is made in the same safe way:
 
 Stop only programs you started, by their process id, never by name or port.
 
-**Review** the result once against the fault list in step 2, and rule by rule against the text of the lead skill. Fix what this run caused or what falls short of the skill, cut what is not needed, and work until the quality bar passes. Commit that on the same branch. A second agent costs minutes: use one only if the user asks.
+**Review** the result once against the fault list in step 2, and rule by rule against the task skill or the single skill. Fix what this run caused or what falls short of the skill, cut what is not needed, and work until the quality bar passes. Commit that on the same branch. A second agent costs minutes: use one only if the user asks.
 
 **Then run every check the project names, once**, on a copy of the last commit, in full even if slow. A later change needs a new run. The report and any pull request say which command passed, on which commit, and what was skipped.
 

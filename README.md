@@ -2,6 +2,14 @@
 
 Turns a rough task into an expert-level prompt, backed by the best skills that others have published for it. When you say "go", it does the work and tests it on your machine.
 
+## Why we made it
+
+Your agent can already do a bit of everything. What a short request seldom gives it is the know-how of someone who does this one kind of work every day. Much of that know-how is already written down: people publish it as skills, thousands of them. But you would have to know that a skill exists, find it, check that it is safe, and tell your agent how to use it for your task.
+
+Shoot does that for you. For each task it looks for the skill that fits, and builds the prompt on it.
+
+**So Shoot itself holds no prompt for any particular kind of task.** It has no rules of its own for how a web page should look, how a letter should persuade or how a script should be written. It only knows how to work: ask what matters, find the right skill, plan, wait for your "go", work safely and check the result. The expertise comes fresh from the skill it finds, so Shoot is not limited to the tasks we thought of, and it gets better as the published skills do.
+
 ## Why "Shoot"
 
 It is a sharpshooter, but for prompts. A sharpshooter does not win by firing more. They study the target, pick the right gear, line it up, and take one good shot.
@@ -196,6 +204,8 @@ Those sites, and the AI app you run Shoot in, have their own privacy policies.
 | [`hooks/hooks.json`](hooks/hooks.json) | prints those rules when a session starts, if you switched them on, and, in Claude Code, runs the update when you call Shoot |
 
 ## For maintainers
+
+**Keep task prompts out.** `SKILL.md` says how to work, never how to do one kind of task. When a result is weak, do not add a rule for that task: improve how Shoot asks, or how it finds, chooses and uses skills, so that every task gains. Measure it the same way: on tasks the skill was never tuned on, with the found skills against without them.
 
 To release: change the skill, raise `Version:` in `SKILL.md` and `version` in `.claude-plugin/plugin.json` to the same number, run `claude plugin validate .`, and push to `master`. Everyone who calls Shoot gets it within the hour, so test before you push. Without the higher number nobody gets it.
 

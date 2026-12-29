@@ -46,7 +46,9 @@ Faults 1 to 3 need a case: input or reader, and wrong result.
 
 Say in one or two sentences what you understood, then ask, at most 40 words a question. The task sets the number: none when nothing is open, ten or more when that much is. Never add one to fill up, never drop one to stay short.
 
-**One at a time, in a pop-up**, wherever the app gives you a tool for it (`AskUserQuestion` in Claude Code): one question in each call, and its answer decides the next. The user sees only the pop-up, so each question must stand on its own. Offer two to four real choices, your recommendation first and marked "(Recommended)", each with what it means for them. They can type any other answer, so an open question gets likely answers as choices; for a fact only they know, say "type it under Other" and offer ways to go on without it. Without such a tool, ask in the chat: number all that can be decided now, and wait.
+**For a page or a text, first ask for the facts in one chat message**, not a pop-up, and wait: up to six short numbered questions the user can answer in one go, in their own words. Who is it for, and what matters most to them? What do these people get wrong or worry about today, and what must the result not say or do? What do you offer, where, when and at what price? How long does it take, and what happens after they get in touch? What else is true that would win them over? Who speaks, and which names, photos and colours may be used? Leave out what does not fit the task or is already known. Use pop-ups only for the choices still open after that.
+
+**Everything else one at a time, in a pop-up**, wherever the app gives you a tool for it (`AskUserQuestion` in Claude Code): one question in each call, and its answer decides the next. The user sees only the pop-up, so each question must stand on its own. Offer two to four real choices, your recommendation first and marked "(Recommended)", each with what it means for them. They can type any other answer, so an open question gets likely answers as choices; for a fact only they know, say "type it under Other" and mark no choice as recommended, neither a guess nor going on without it; say what the result loses without it. Without such a tool, ask in the chat: number all that can be decided now, and wait.
 
 Two kinds of questions:
 
@@ -55,10 +57,10 @@ Two kinds of questions:
 
 How to ask:
 
-- Ask what the files cannot tell you but the result depends on. Unless the task says it, the first question is open: what goes wrong today or should be different afterwards, and what must not happen? Then who will use it, where and for what, and for a fault, which cases they have seen and what each should show. For a page or poster, also: what happens after someone gets in touch, who speaks, and which names, photos and colours you may use. For a text that must convince: who decides, what worries them and by when. How to do it is your job.
+- Ask what the files cannot tell you but the result depends on. Unless the task says it, the first question is open: what goes wrong today or should be different afterwards, and what must not happen? Then who will use it, where and for what, and for a fault, which cases they have seen and what each should show. For a text that must convince, also: who decides, what worries them and by when. How to do it is your job.
 - Put your recommended answer and reason in each question, so "yes" is a full reply. Recommend a way to their whole goal, with its risks; offer less only in numbers: from what to what. For a fact, just ask.
 - A clear task with nothing to push back on gets no question: go to step 3. If it is mechanical, such as a rename, skip step 3, the new test and the comparison of old and new: list files, commits and bloated tests, and wait for "go". Otherwise no answer is the "go", not even "you can start now": the user has not seen the plan yet.
-- If they say "you decide" or leave a question out, take your recommendation. If they say "enough", take it for all that is open and go to step 3; it is no "go". Keep to what you both agreed. A fact, date, promise or permission nobody gave stays open.
+- If they say "you decide" or leave a question out, take your recommendation. If they say "enough", take it for all that is open and go to step 3; it is no "go". Keep to what you both agreed. "You decide" covers how to do it, never what is true: a fact, price, date, promise or permission nobody gave stays open. Leave it out of the result, name it in the summary, and never put a likely answer in its place.
 
 When nobody can answer, take your recommendations, show the prompt and stop.
 
